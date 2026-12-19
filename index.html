@@ -302,10 +302,26 @@ footer{padding-top:60px}
 body.noscroll{overflow:hidden}
 #bpills{margin:0 0 30px}
 .bb p{font-size:15px;line-height:1.65}
+/* holiday themes */
+:root[data-hol]{--teal:var(--ha);--grad:var(--hg)}
+@media(prefers-color-scheme:dark){:root[data-hol]:not([data-theme="light"]){--teal:var(--had)}}
+:root[data-hol][data-theme="dark"]{--teal:var(--had)}
+[data-hol] .hero,[data-hol] .hdr,[data-hol] footer,[data-hol] .mob{--teal:var(--had)}
+[data-hol] .hdr .sub{--teal:var(--ha)}
+@media(prefers-color-scheme:dark){:root[data-hol]:not([data-theme="light"]) .hdr .sub{--teal:var(--had)}}
+:root[data-hol][data-theme="dark"] .hdr .sub{--teal:var(--had)}
+.hol{position:relative;z-index:45;background:var(--hg);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 52px 10px 16px;text-align:center;font:500 15px/1.4 var(--bf)}
+.hol .hi{font-size:20px;line-height:1}.hol p{margin:0}
+.hx{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;font-size:18px;line-height:1}
+.hx:hover{background:rgba(255,255,255,.18)}
+.hstripe{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:4px;z-index:300;background:var(--hs,var(--grad));pointer-events:none}
+.hdr{top:var(--hb,env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="hstripe" id="hstripe" hidden></div>
+<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><span class="hi" id="hi" aria-hidden="true"></span><p id="hm"></p><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
 
 <header class="hdr" id="top">
  <div class="hbox">
@@ -678,6 +694,80 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rd.hidden&
 addEventListener('hashchange',route);route();
 /* newsletter (not connected) */
 $('nf').addEventListener('submit',function(e){e.preventDefault();var m=$('nm');m.classList.add('show');m.textContent=/^\S+@\S+\.\S+$/.test($('em').value)?'Thanks. Sign-up is not connected yet, so email info@brainford.co.ke for now.':'Please enter a valid email address.'});
+/* holiday themes: Kenyan public holidays and major religious observances */
+var HOL_NOTE='Enquiries sent today are answered on the next working day.';
+var HP={flag:{g:['#006600','#bb0000'],a:'#00733c',ad:'#5fe08f',s:'#000 0 33.3%,#bb0000 33.3% 66.6%,#006600 66.6%'},xmas:{g:['#0b6b3a','#b3122a'],a:'#b3122a',ad:'#ff8a8a',s:'#b3122a,#fff,#0b6b3a,#fff,#b3122a'},gold:{g:['#1b2a56','#8a6200'],a:'#8a6200',ad:'#f2c14e',s:'#8a6200,#f2c14e,#1b2a56'},red:{g:['#7a1010','#c0392b'],a:'#b3202a',ad:'#ff8a80',s:'#7a1010,#c0392b'},green:{g:['#0b5c2e','#1f7a44'],a:'#1f7a44',ad:'#6fe0a0',s:'#0b5c2e,#6fe0a0'},purple:{g:['#4b2a86','#7a4fb8'],a:'#6b3fa8',ad:'#c9aaf7',s:'#4b2a86,#c9aaf7'},dark:{g:['#2b1b4a','#5a3a8a'],a:'#5a3a8a',ad:'#c4acf0',s:'#2b1b4a,#5a3a8a'},eid:{g:['#0b5d44','#8a6200'],a:'#0b6b4f',ad:'#58d9ad',s:'#0b5d44,#f2c14e,#0b5d44'},diwali:{g:['#7a1f00','#b85500'],a:'#b85500',ad:'#ffb259',s:'#b85500,#ffd27a,#b85500'},holi:{g:['#b0176a','#5b2fa8'],a:'#b0176a',ad:'#ff9ccf',s:'#e91e8c,#ffb300,#00bcd4,#7e57c2'},blue:{g:['#0b3a8a','#2a6fd6'],a:'#0b4aa8',ad:'#8ab8ff',s:'#0b3a8a,#fff,#2a6fd6'},saffron:{g:['#0b3a8a','#b85500'],a:'#b85500',ad:'#ffb259',s:'#0b3a8a,#b85500'},orth:{g:['#6b1d1d','#8a6200'],a:'#8a2a2a',ad:'#f2a07b',s:'#6b1d1d,#f2c14e'}};
+var HD={
+election:{p:'flag',ic:'\uD83D\uDDF3\uFE0F',pub:1,en:'Today is General Election Day in Kenya. Every vote counts: please vote peacefully.',sw:'Leo ni Siku ya Uchaguzi Mkuu nchini Kenya. Kila kura ni muhimu: tafadhali piga kura kwa amani.'},
+madaraka:{p:'flag',ic:'\uD83C\uDDF0\uD83C\uDDEA',pub:1,en:'Happy Madaraka Day, Kenya! Celebrating self-rule.',sw:'Heri ya Siku ya Madaraka, Kenya! Tunasherehekea kujitawala.'},
+mashujaa:{p:'flag',ic:'\uD83C\uDDF0\uD83C\uDDEA',pub:1,en:'Happy Mashujaa Day! We honour the heroes and heroines of Kenya.',sw:'Heri ya Siku ya Mashujaa! Tunawaenzi mashujaa wa Kenya.'},
+jamhuri:{p:'flag',ic:'\uD83C\uDDF0\uD83C\uDDEA',pub:1,en:'Happy Jamhuri Day, Kenya! Celebrating our independence and republic.',sw:'Heri ya Siku ya Jamhuri, Kenya! Tunasherehekea uhuru na jamhuri yetu.'},
+mazingira:{p:'green',ic:'\uD83C\uDF33',pub:1,en:'Happy Mazingira Day! Plant a tree and protect our environment.',sw:'Heri ya Siku ya Mazingira! Panda mti na ulinde mazingira yetu.'},
+labour:{p:'red',ic:'\uD83D\uDEE0\uFE0F',pub:1,en:'Happy Labour Day! We celebrate every worker who builds Kenya.',sw:'Heri ya Siku ya Wafanyakazi! Tunawapongeza wote wanaojenga Kenya.'},
+newyear:{p:'gold',ic:'\uD83C\uDF86',pub:1,en:'Happy New Year from all of us at Brainford! Here is to a prosperous year.',sw:'Heri ya Mwaka Mpya kutoka kwetu sote Brainford! Mwaka wenye mafanikio.'},
+christmas:{p:'xmas',ic:'\uD83C\uDF84',pub:1,en:'Merry Christmas from Brainford! Wishing you joy and peace this festive season.',sw:'Krismasi njema kutoka Brainford! Tunawatakia furaha na amani msimu huu wa sikukuu.'},
+boxing:{p:'xmas',ic:'\uD83C\uDF81',pub:1,en:'Happy Boxing Day! Enjoy time with family and friends.',sw:'Boxing Day njema! Furahia muda na familia na marafiki.'},
+goodfriday:{p:'dark',ic:'\u271D\uFE0F',pub:1,en:'Wishing you a reflective Good Friday and a peaceful Easter weekend.',sw:'Ijumaa Kuu njema. Tunawatakia wikendi ya Pasaka yenye amani.'},
+eastermonday:{p:'purple',ic:'\uD83D\uDC23',pub:1,en:'Happy Easter Monday! Enjoy the long weekend.',sw:'Jumatatu ya Pasaka njema! Furahia wikendi ndefu.'},
+easter:{p:'purple',ic:'\uD83D\uDC23',en:'Happy Easter from Brainford! Wishing you a joyful celebration.',sw:'Pasaka njema kutoka Brainford! Tunawatakia sherehe yenye furaha.'},
+eid:{p:'eid',ic:'\uD83C\uDF19',pub:1,en:'Eid Mubarak! Wishing you and your family joy and peace.',sw:'Eid Mubarak! Tunawatakia wewe na familia yako furaha na amani.'},
+adha:{p:'eid',ic:'\uD83C\uDF19',pub:1,en:'Eid al-Adha Mubarak! Wishing you a blessed celebration.',sw:'Eid al-Adha Mubarak! Sikukuu yenye baraka kwenu.'},
+diwali:{p:'diwali',ic:'\uD83E\uDE94',pub:1,en:'Happy Diwali! May the festival of lights brighten your year.',sw:'Diwali njema! Sikukuu ya taa iangaze mwaka wako.'},
+ramadan:{p:'eid',ic:'\uD83C\uDF19',en:'Ramadan Kareem! Wishing everyone observing a blessed month.',sw:'Ramadhani Kareem! Tunawatakia wote wanaofunga mwezi wenye baraka.'},
+holi:{p:'holi',ic:'\uD83C\uDFA8',en:'Happy Holi! Wishing you a colourful and joyful festival.',sw:'Holi njema! Sikukuu yenye rangi na furaha.'},
+vaisakhi:{p:'saffron',ic:'\uD83C\uDF3E',en:'Happy Vaisakhi to our Sikh friends and colleagues.',sw:'Vaisakhi njema kwa marafiki zetu Wasikh.'},
+hanukkah:{p:'blue',ic:'\uD83D\uDD4E',en:'Happy Hanukkah to all who celebrate the festival of lights.',sw:'Hanukkah njema kwa wote wanaosherehekea.'},
+roshhashanah:{p:'blue',ic:'\uD83C\uDF4E',en:'Shanah Tovah! Wishing a sweet new year to those who observe it.',sw:'Shanah Tovah! Mwaka mpya mtamu kwa wanaoadhimisha.'},
+yomkippur:{p:'blue',ic:'\uD83D\uDD4A\uFE0F',en:'Wishing those observing Yom Kippur a meaningful day.',sw:'Tunawatakia wanaoadhimisha Yom Kippur siku yenye maana.'},
+passover:{p:'blue',ic:'\uD83C\uDF77',en:'Chag Pesach Sameach to all who celebrate Passover.',sw:'Pasaka ya Kiyahudi njema kwa wote wanaosherehekea.'},
+orthodoxeaster:{p:'orth',ic:'\uD83D\uDD6F\uFE0F',en:'Christos Anesti! Happy Orthodox Easter to all who celebrate.',sw:'Pasaka njema ya Kiorthodoksi kwa wote wanaosherehekea.'},
+orthodoxchristmas:{p:'orth',ic:'\u2728',en:'Merry Orthodox Christmas to all who celebrate.',sw:'Krismasi njema ya Kiorthodoksi kwa wote wanaosherehekea.'},
+hijri:{p:'eid',ic:'\uD83C\uDF19',en:'Happy Islamic New Year to all who celebrate.',sw:'Heri ya Mwaka Mpya wa Kiislamu kwa wote wanaosherehekea.'},
+mawlid:{p:'eid',ic:'\uD83C\uDF19',en:'Wishing a blessed Mawlid to all who observe it.',sw:'Maulid yenye baraka kwa wote wanaoadhimisha.'}
+};
+var HO=['election','madaraka','mashujaa','jamhuri','mazingira','labour','newyear','christmas','boxing','goodfriday','eastermonday','easter','eid','adha','diwali','ramadan','holi','vaisakhi','hanukkah','roshhashanah','yomkippur','passover','orthodoxeaster','orthodoxchristmas','hijri','mawlid'];
+var DIWALI={2026:[11,8],2027:[10,29],2028:[10,17],2029:[11,5],2030:[10,26]},HOLI={2026:[3,4],2027:[3,22]};
+function dn(y,m,d){return Math.round(Date.UTC(y,m-1,d)/864e5)}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return dn(y,mo,da)}
+function orth(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=((d+e+114)%31)+1;return dn(y,mo,da)+13}
+var HF,EF;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{timeZone:'UTC',day:'numeric',month:'numeric'});EF=new Intl.DateTimeFormat('en-u-ca-hebrew',{timeZone:'UTC',day:'numeric',month:'long'})}catch(e){}
+function cparts(f,t){if(!f)return null;try{var o={};f.formatToParts(new Date(t*864e5+432e5)).forEach(function(p){o[p.type]=p.value});return o}catch(e){return null}}
+function hjd(t){var o=cparts(HF,t);return o&&!isNaN(+o.month)?{m:+o.month,d:+o.day}:null}
+function hbd(t){var o=cparts(EF,t);return o?{m:String(o.month).toLowerCase(),d:+o.day}:null}
+function holCtx(t){var dt=new Date(t*864e5),y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate();return{t:t,y:y,m:m,d:d,md:m*100+d,wd:dt.getUTCDay(),e:easter(y),oe:orth(y),hj:hjd(t),he:hbd(t)}}
+function holMatch(id,c){var h=c.hj,e=c.he,t=c.t,dw=DIWALI[c.y],hl=HOLI[c.y];switch(id){
+case'election':return c.y>=2027&&(c.y-2022)%5===0&&c.m===8&&c.wd===2&&c.d>=8&&c.d<=14;
+case'madaraka':return c.md===601;case'mashujaa':return c.md===1020;case'jamhuri':return c.md===1212;case'mazingira':return c.md===1010;case'labour':return c.md===501;
+case'newyear':return c.md===101||c.md===1231;case'christmas':return c.md>=1220&&c.md<=1225;case'boxing':return c.md===1226;
+case'goodfriday':return t>=c.e-2&&t<=c.e-1;case'eastermonday':return t===c.e+1;case'easter':return t===c.e;
+case'eid':return !!h&&h.m===10&&h.d<=2;case'adha':return !!h&&h.m===12&&h.d>=10&&h.d<=11;case'ramadan':return !!h&&h.m===9;case'hijri':return !!h&&h.m===1&&h.d<=2;case'mawlid':return !!h&&h.m===3&&h.d>=12&&h.d<=13;
+case'diwali':return !!dw&&Math.abs(t-dn(c.y,dw[0],dw[1]))<=1;case'holi':return !!hl&&t===dn(c.y,hl[0],hl[1]);case'vaisakhi':return c.md===414;
+case'hanukkah':for(var q=0;q<8;q++){var z=hbd(t-q);if(z&&z.m==='kislev'&&z.d===25)return true}return false;case'roshhashanah':return !!e&&e.m==='tishri'&&e.d<=2;case'yomkippur':return !!e&&e.m==='tishri'&&e.d===10;case'passover':return !!e&&e.m==='nisan'&&e.d>=15&&e.d<=22;
+case'orthodoxeaster':return t===c.oe;case'orthodoxchristmas':return c.md===107}return false}
+var HOBS={newyear:function(c){return c.md===101},labour:function(c){return c.md===501},madaraka:function(c){return c.md===601},mazingira:function(c){return c.md===1010},mashujaa:function(c){return c.md===1020},jamhuri:function(c){return c.md===1212},christmas:function(c){return c.md===1225},boxing:function(c){return c.md===1226}};
+function holFind(t){var c=holCtx(t),k,i;
+for(i=0;i<HO.length;i++){k=HO[i];if(HD[k].pub&&holMatch(k,c))return{id:k,c:c}}
+if(c.wd===1){var p=holCtx(t-1);for(k in HOBS)if(HOBS[k](p))return{id:k,c:c,obs:1}}
+for(i=0;i<HO.length;i++){k=HO[i];if(!HD[k].pub&&holMatch(k,c))return{id:k,c:c}}return null}
+function holToday(){var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return dn(+s[0],+s[1],+s[2])}
+var holT=holToday(),holForce=null,HA=null;window.bfHoliday=function(t){var r=holFind(t);return r&&r.id+(r.obs?'(obs)':'')};
+function holPick(){if(holForce==='off')return null;if(holForce&&HD[holForce])return{id:holForce,c:holCtx(holT)};var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(holForce||'');if(m)return holFind(dn(+m[1],+m[2],+m[3]));return holFind(holT)}
+function holSize(){var b=$('hol');if(b.hidden)root.style.removeProperty('--hb');else root.style.setProperty('--hb',b.offsetHeight+'px')}
+function holRender(){var h=HA,b=$('hol');
+if(!h){root.removeAttribute('data-hol');['--hg','--ha','--had','--hs','--hb'].forEach(function(k){root.style.removeProperty(k)});b.hidden=true;$('hstripe').hidden=true;return}
+var d=HD[h.id],p=HP[d.p],sw=typeof lang!=='undefined'&&lang==='sw';
+root.setAttribute('data-hol',h.id);root.style.setProperty('--hg','linear-gradient(90deg,'+p.g[0]+','+p.g[1]+')');root.style.setProperty('--ha',p.a);root.style.setProperty('--had',p.ad);root.style.setProperty('--hs','linear-gradient(90deg,'+p.s+')');
+$('hstripe').hidden=false;
+var pub=d.pub&&(h.id!=='newyear'||h.c.md===101)&&(h.id!=='christmas'||h.c.md===1225),dis=false;
+try{dis=!holForce&&localStorage.getItem('bf-hd')===h.id+'@'+holT}catch(x){}
+$('hi').textContent=d.ic;$('hm').textContent=(sw?d.sw:d.en)+(pub&&HOL_NOTE&&!sw?' '+HOL_NOTE:'');
+b.hidden=dis;holSize();requestAnimationFrame(holSize)}
+function holApply(){HA=holPick();holRender()}
+$('hx').onclick=function(){$('hol').hidden=true;holSize();try{if(!holForce&&HA)localStorage.setItem('bf-hd',HA.id+'@'+holT)}catch(x){}};
+function holHash(){var m=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m){holForce=m[1];holApply()}else if(holForce){holForce=null;holApply()}}
+addEventListener('hashchange',holHash);addEventListener('resize',holSize);addEventListener('load',holSize);
+var m0=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m0)holForce=m0[1];
+holApply();
 /* language: English / Kiswahili */
 var SW={'Skip to content':'Ruka hadi maudhui','Menu':'Menyu','Close':'Funga','Home':'Mwanzo','About us':'Kuhusu sisi','Services':'Huduma','Pages':'Kurasa','Blog':'Blogu','Contact':'Wasiliana','Fintech software':'Programu za fintech','Risk and actuarial':'Hatari na uhasibu bima','Data analytics':'Uchambuzi wa data','Packages':'Vifurushi','Team':'Timu','FAQ':'Maswali','Get a quote \u2192':'Pata bei \u2192','Get a quote':'Pata bei','Call':'Piga simu','Requesting a call:':'Omba tupigie:','Need help?':'Unahitaji msaada?','Actuarial and risk':'Uhasibu bima na hatari','Build with confidence, launch with proof':'Jenga kwa uhakika, zindua kwa ushahidi','Decisions backed by defensible numbers':'Maamuzi yanayoungwa mkono na namba thabiti','Turn scattered records into clear answers':'Geuza rekodi zilizotawanyika kuwa majibu wazi','Lending, wallet and payment platforms with KYC, ledgers and M-Pesa built in.':'Majukwaa ya mikopo, pochi na malipo yenye KYC, leja na M-Pesa.','Pricing, reserving and credit scoring models with documented assumptions.':'Miundo ya bei, akiba ya madai na alama za mikopo yenye dhana zilizoandikwa.','Pipelines, dashboards and scheduled reports that refresh themselves.':'Mifumo ya data, dashibodi na ripoti za kiotomatiki zinazojisasisha.','Get started +':'Anza sasa +','Solutions that make a difference':'Suluhisho zinazoleta tofauti','Brainford builds fintech software and pairs it with actuarial, risk and data expertise. The model your analyst signs off is the same one your product runs on.':'Brainford hujenga programu za fintech na kuziunganisha na utaalamu wa uhasibu bima, hatari na data. Mfumo anaouidhinisha mchambuzi wako ndio unaotumika kwenye bidhaa yako.','Engineers and analysts on one team':'Wahandisi na wachambuzi katika timu moja','Secure by default, built around data protection':'Salama kuanzia mwanzo, kwa kuzingatia ulinzi wa data','Fixed-scope packages with clear timelines':'Vifurushi vyenye wigo thabiti na muda ulio wazi','Plain-language reports your board can read':'Ripoti kwa lugha rahisi ambazo bodi yako inaweza kusoma','Our services +':'Huduma zetu +','Our services':'Huduma zetu','Innovate to dominate':'Bunifu ili kuongoza','with us':'pamoja nasi','Mobile and web apps':'Programu za simu na wavuti','Financial consultancy':'Ushauri wa kifedha','IT consulting':'Ushauri wa TEHAMA','Our packages':'Vifurushi vyetu','Try the tools,':'Jaribu zana,','then talk to us':'kisha zungumza nasi','Every package below is a working tool. Use it with your own numbers, then send us the result for a free consultation. Nothing you enter is uploaded.':'Kila kifurushi hapa chini ni zana inayofanya kazi. Itumie na namba zako, kisha ututumie matokeo upate ushauri wa bure. Hakuna unachoingiza kinachopakiwa.','Lending':'Mikopo','Credit risk':'Hatari ya mkopo','Actuarial':'Uhasibu bima','Analytics':'Uchambuzi','Quote':'Bei','Our work process':'Mchakato wetu wa kazi','Strategy is the key to':'Mkakati ndio ufunguo wa','success':'mafanikio','Discover':'Gundua','Build':'Jenga','Launch and support':'Zindua na usaidizi','A free call to understand your goals and data, then a written scope and quote.':'Simu ya bure kuelewa malengo na data yako, kisha wigo wa kazi na bei vilivyoandikwa.','Short sprints with a demo every two weeks, so you can steer early.':'Hatua fupi zenye onyesho kila wiki mbili ili uongoze mapema.','We deploy, train your team and stay on for monitoring and reporting.':'Tunazindua, kufundisha timu yako na kuendelea na ufuatiliaji na ripoti.','Ask anything':'Uliza chochote','You can contact':'Unaweza kuwasiliana','us for any question':'nasi kwa swali lolote','Not answered here? Send a message and we will reply within one working day.':'Hujapata jibu hapa? Tuma ujumbe nasi tutajibu ndani ya siku moja ya kazi.','Who do you work with?':'Mnafanya kazi na nani?','Do you handle regulatory requirements?':'Mnashughulikia mahitaji ya udhibiti?','How much does a project cost?':'Mradi unagharimu kiasi gani?','Who owns the code and models?':'Nani anamiliki msimbo na miundo?','Our team':'Timu yetu','Leading the way in finance':'Tunaongoza katika fedha','and technology':'na teknolojia','Client testimonials':'Maoni ya wateja','New blogs':'Makala mpya','Building better businesses':'Kujenga biashara bora','together':'pamoja','Read more \u2192':'Soma zaidi \u2192','Get notified about new guides!':'Pata taarifa za miongozo mipya!','Subscribe today':'Jiandikishe leo','Subscribe':'Jiandikishe','Get your result and a free consultation':'Pata matokeo yako na ushauri wa bure','About:':'Kuhusu:','Name':'Jina','Email':'Barua pepe','Phone or WhatsApp':'Simu au WhatsApp','Company':'Kampuni','Package':'Kifurushi','Best time for a call':'Wakati bora wa kupiga simu','Message':'Ujumbe','Morning':'Asubuhi','Afternoon':'Mchana','Evening':'Jioni','I agree to Brainford contacting me about this enquiry.':'Nakubali Brainford iwasiliane nami kuhusu ombi hili.','Privacy notice':'Taarifa ya faragha','Request my free consultation':'Omba ushauri wangu wa bure','Quick links':'Viungo vya haraka','Popular posts':'Machapisho maarufu','Contact us':'Wasiliana nasi','\u00a9 Brainford Holdings Limited 2026 | All rights reserved':'\u00a9 Brainford Holdings Limited 2026 | Haki zote zimehifadhiwa','Innovating Today. Transforming Tomorrow.':'Kubuni Leo. Kubadilisha Kesho.','Chat or call us':'Tuma ujumbe au piga simu','This site stores your theme choice and any enquiry you send in your browser.':'Tovuti hii huhifadhi chaguo lako la mandhari na ombi lolote unalotuma kwenye kivinjari chako.'};
 var orig=new WeakMap(),lang='en';
@@ -687,7 +777,7 @@ while(n=w.nextNode())list.push(n);
 list.forEach(function(n){var t=n.nodeValue.trim();if(!t)return;
 if(lang==='sw'){var k=orig.has(n)?orig.get(n):t;if(SW[k]){orig.set(n,k);n.nodeValue=n.nodeValue.replace(t,function(){return SW[k]})}}
 else if(orig.has(n)){var o=orig.get(n);n.nodeValue=n.nodeValue.replace(t,function(){return o});orig.delete(n)}})}
-function setLang(l){lang=l;document.documentElement.lang=l==='sw'?'sw':'en';tr(document.body);[].forEach.call(document.querySelectorAll('.lang'),function(b){b.textContent=l==='sw'?'English':'Kiswahili'});try{localStorage.setItem('bf-lang',l)}catch(x){}}
+function setLang(l){lang=l;document.documentElement.lang=l==='sw'?'sw':'en';tr(document.body);[].forEach.call(document.querySelectorAll('.lang'),function(b){b.textContent=l==='sw'?'English':'Kiswahili'});try{localStorage.setItem('bf-lang',l)}catch(x){}holRender()}
 [].forEach.call(document.querySelectorAll('.lang'),function(b){b.onclick=function(){setLang(lang==='sw'?'en':'sw')}});
 if(lang==='sw')setLang('sw');
 })();
