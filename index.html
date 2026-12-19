@@ -285,6 +285,23 @@ footer{padding-top:60px}
 .nav{right:auto!important;left:50%;transform:translateX(-50%)}
 .cp{padding-right:70px}
 @media(max-width:900px){.cp{padding-right:0}}
+/* blog reader */
+.rd{position:fixed;inset:0;z-index:110;background:var(--page);overflow:auto;-webkit-overflow-scrolling:touch}
+.rdh{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;justify-content:space-between;gap:10px}
+.rdh .btn{padding:9px 18px}
+.art{width:min(720px,100% - 2rem);margin:0 auto;padding:36px 0 90px;font-size:18px;line-height:1.8}
+.art h1{font-size:clamp(28px,5vw,42px);margin-bottom:.4em}.art h3{font-size:24px;margin:30px 0 8px}
+.art ul{list-style:disc;padding-left:24px;margin:0 0 16px}.art li{padding:3px 0}
+.art .meta{font-size:15px;color:var(--teal);font-weight:500;margin-bottom:10px}
+.art .note{background:var(--gray);border-left:4px solid var(--teal);padding:14px 18px;border-radius:4px;font-size:15px;line-height:1.6;margin:28px 0 18px}
+.art .src{font-size:15px;line-height:1.6}.art .src li{padding:2px 0}.art .src a{color:var(--teal);text-decoration:underline}
+.art .acts{margin:24px 0 34px}
+.rel{display:grid;gap:12px;margin-top:10px}
+.rel a{display:block;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--card);color:var(--head);font:600 18px/1.3 var(--hf)}.rel a:hover{border-color:var(--teal)}
+.rel small{display:block;font:400 14px var(--bf);color:var(--text);margin-top:3px}
+body.noscroll{overflow:hidden}
+#bpills{margin:0 0 30px}
+.bb p{font-size:15px;line-height:1.65}
 </style>
 </head>
 <body>
@@ -389,7 +406,7 @@ footer{padding-top:60px}
 <section class="sec" id="blog">
  <div class="c">
   <div style="text-align:center;margin-bottom:40px"><span class="pre">New blogs</span><h2 class="st">Building better businesses<br>together</h2></div>
-  <div class="bg3" id="bg3"></div>
+  <div class="pills" id="bpills" role="group" aria-label="Filter articles"></div><div class="bg3" id="bg3"></div>
  </div>
 </section>
 
@@ -401,7 +418,7 @@ footer{padding-top:60px}
  <div class="c fgr">
   <div><a class="flogo" href="#top" aria-label="Brainford Holdings Limited home"><img src="brainlogo.jpeg" alt="Brainford Holdings Limited. Innovating Today. Transforming Tomorrow." width="226" height="129"></a><p class="ftag">Innovating Today. Transforming Tomorrow.</p><p>Fintech software, actuarial and risk analysis, data analytics and consulting for finance businesses.</p><div class="soc"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="X">x</a><a href="#contact" aria-label="LinkedIn">in</a></div></div>
   <div><h3>Quick links</h3><ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Packages</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact us</a></li></ul></div>
-  <div class="pp"><h3>Popular posts</h3><ul><li><a href="#blog">IFRS 17 basics for small insurers</a><span>Coming soon</span></li><li><a href="#blog">How credit scoring works</a><span>Coming soon</span></li><li><a href="#blog">Planning a lending app</a><span>Coming soon</span></li></ul></div>
+  <div class="pp"><h3>Popular posts</h3><ul id="fpp"></ul></div>
   <div><h3>Contact us</h3><ul><li>Nairobi, Kenya</li><li><a href="tel:+254741014577">+254 741 014 577</a></li><li><a href="tel:+254791377409">+254 791 377 409</a></li><li><a href="mailto:hello@brainford.example">hello@brainford.example</a></li></ul></div>
  </div>
  <div class="c cp"><span>&copy; Brainford Holdings Limited 2026 | All rights reserved</span><span><a href="#about">About us</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#contact">Contact</a><a href="#" class="pvl">Privacy notice</a></span></div>
@@ -565,9 +582,100 @@ $('tg').innerHTML=tmx.map(function(t){return '<article class="tm"><div class="ph
 var TESTI=[];/* add real quotes: {q:'quote',n:'Name',r:'Role, Company'} */
 if(!TESTI.length){$('testimonials').hidden=true}else{$('ts').innerHTML=TESTI.map(function(t){return '<article class="tc"><div class="ph">'+person+'</div><div><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>'+esc(t.q)+'</p><h4>'+esc(t.n)+'</h4><small>'+esc(t.r)+'</small></div><span class="q" aria-hidden="true">&ldquo;</span></article>'}).join('')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b){var t=$(b.dataset.t);t.scrollBy({left:t.firstElementChild.offsetWidth*b.dataset.d,behavior:'smooth'})}});
-/* blog */
-var bl=[["IFRS 17 basics for small insurers"],["How credit scoring works, step by step"],["What to plan before building a lending app"]];
-$('bg3').innerHTML=bl.map(function(b){return '<article class="bl"><div class="ph">'+chart+'</div><div class="bd">Guide<br>Soon</div><div class="bb"><div class="bm"><span>By Brainford</span><span>Finance</span></div><h4><a href="#contact">'+b[0]+'</a></h4><a class="r" href="#contact">Read more &rarr;</a></div></article>'}).join('');
+/* blog: articles with an in-page reader */
+var POSTS=[
+{id:'lending-app-kenya-checklist',cat:'Fintech',m:7,tl:'Try the loan calculator',tool:'Lending',t:'Planning a lending app in Kenya: the checklist before you write code',x:'Licensing, data protection, M-Pesa and ledger design: what to settle first, including the new CBK rules for non-bank lenders.',
+b:`<p>Before you write code for a lending app in Kenya, settle four things: whether you need a licence, how you will protect customer data, how money will move, and what the system must record. Getting these wrong early is expensive to fix later.</p>
+<h3>1. Licensing: check the latest rules</h3>
+<p>The rules for non-bank lenders changed recently. The Business Laws (Amendment) Act, 2024 widened the Central Bank of Kenya's licensing role from digital credit providers to all non-deposit-taking credit providers, which brings in products such as buy now pay later. The Central Bank of Kenya (Non-Deposit Taking Credit Providers) Regulations, 2026 (Legal Notice 191) were gazetted on 29 September 2026 and revoke the 2022 Digital Credit Providers Regulations. Banks, microfinance banks and SACCOs have their own regulators. Confirm which regime applies to you with a lawyer before launch.</p>
+<h3>2. Data protection from day one</h3>
+<p>Providers of financial services must register with the Office of the Data Protection Commissioner whatever their size. Plan consent, privacy notices, retention periods and a breach process from the start. Our data protection article has the checklist.</p>
+<h3>3. Moving money</h3>
+<p>M-Pesa integration normally uses Safaricom's Daraja API, with STK push for collections and business-to-customer payments for disbursements. Going live needs Safaricom's approval and the right shortcode or till set-up. Design for failure: callbacks can arrive late or twice, so give every payment a unique reference, handle repeats safely, and reconcile against statements every day.</p>
+<h3>4. A ledger-first design</h3>
+<p>Treat the loan ledger as the source of truth. Every disbursement, fee, interest accrual and repayment is a permanent entry, and balances are calculated from entries. This makes statements, audits, arrears reports and IFRS 9 provisioning much easier.</p>
+<h3>5. What a first version should include</h3>
+<ul><li>Identity checks (KYC) and a consent record</li><li>Credit scoring and an approval workflow</li><li>Disbursement, repayment and reminders</li><li>Arrears and portfolio reports</li><li>An admin audit log showing who changed what</li></ul>
+<p>With scope agreed, a first version like this usually takes around eight weeks. Use the loan calculator on this site to test instalments and affordability for your own product terms.</p>`,
+src:[['Cliffe Dekker Hofmeyr: New rules for non-deposit taking credit providers (28 October 2026)','https://www.cliffedekkerhofmeyr.com/news/publications/2026/Kenya/Corporate-Commercial/corporate-and-commercial-alert-28-october-New-rules-for-non-deposit-taking-credit-providers'],['Central Bank of Kenya: Non-Deposit Taking Credit Providers regulations','https://www.centralbank.go.ke/?p=11501'],['ODPC frequently asked questions on registration','https://www.odpc.go.ke/faqs/']]},
+{id:'data-protection-fintech-kenya',cat:'Compliance',m:6,tl:'Get a project estimate',tool:'Quote',t:'Data protection for fintech start-ups in Kenya: a practical checklist',x:'Register with the ODPC, handle consent, plan for the 72-hour breach rule and build security that partners recognise.',
+b:`<p>If your product touches customer names, phone numbers, identity documents or transaction history, the Data Protection Act, 2019 applies to you. These are the practical steps most fintech start-ups need.</p>
+<h3>Register with the ODPC</h3>
+<p>Under section 18 of the Act and the 2021 registration regulations, data controllers and processors must register with the Office of the Data Protection Commissioner. Small organisations with turnover below KES 5 million and fewer than ten staff can be exempt, but the ODPC lists provision of financial services among the categories that are not exempt, so most fintechs must register. Keep the certificate current.</p>
+<h3>Core practices</h3>
+<ul><li>Collect only what you need and explain why in a plain-language privacy notice</li><li>Where you rely on consent, make it clear, recorded and easy to withdraw</li><li>Carry out a data protection impact assessment before high-risk processing, such as credit scoring</li><li>Handle requests to see, correct or delete personal data</li><li>Control transfers of personal data outside Kenya, which are allowed only under set conditions</li><li>Sign written contracts with processors such as cloud, SMS and analytics vendors</li></ul>
+<h3>Breach response</h3>
+<p>Where a breach creates a real risk of harm, the controller must notify the Data Commissioner without undue delay and within 72 hours of becoming aware, and tell the people affected. A processor must tell the controller within 48 hours. Write your response plan and rehearse it before you need it.</p>
+<h3>Security standards that customers and partners recognise</h3>
+<ul><li>ISO/IEC 27001 for an information security management system</li><li>SOC 2 reports for service organisations</li><li>PCI DSS if you store, process or transmit card data</li><li>OWASP guidance (the Top 10 and ASVS) for application security</li><li>The basics: encryption in transit and at rest, role-based access, multi-factor authentication, audit logs and tested backups</li></ul>
+<p>Brainford builds with these in mind from the first sprint, so compliance is not bolted on at the end.</p>`,
+src:[['Data Protection Act, 2019 (ODPC)','https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf'],['Data Protection (Registration of Data Controllers and Data Processors) Regulations, 2021','https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-REGISTRATION-OF-DATA-CONTROLLERS-AND-DATA-PROCESSORS-REGULATIONS-2021.pdf'],['ODPC frequently asked questions','https://www.odpc.go.ke/faqs/'],['ISO/IEC 27001, SOC 2, PCI DSS and OWASP ASVS (published by their standard bodies)','']]},
+{id:'credit-scoring-ifrs9',cat:'Risk',m:7,tl:'Try the credit scorecard',tool:'Credit risk',t:'From gut feel to scorecard: credit scoring a lender can defend',x:'How scorecards are built and validated, and where they feed IFRS 9 expected credit loss.',
+b:`<p>A credit scorecard turns what you know about a borrower into an estimate of the chance they will default. Done well, it makes approvals faster and more consistent. Done badly, it only dresses guesswork up as science.</p>
+<h3>How a scorecard is built</h3>
+<p>Most lenders start with logistic regression on historical loan outcomes. Variables are grouped into bands, such as months of account history, and each band earns points. The result is easy to explain to credit officers and customers. The model's probability of default can then be converted to a score on a familiar scale.</p>
+<h3>Proving that it works</h3>
+<ul><li><b>Discrimination:</b> does it rank risky borrowers above safe ones? Gini or AUC and the KS statistic are the usual measures.</li><li><b>Calibration:</b> do predicted default rates match actual ones in each score band?</li><li><b>Stability:</b> the population stability index (PSI) warns when today's applicants no longer look like the ones the model was built on.</li><li><b>Out-of-time testing:</b> test on a later period than the one used to build the model.</li></ul>
+<h3>Where IFRS 9 comes in</h3>
+<p>Lenders reporting under IFRS 9 must recognise expected credit losses. The building blocks are probability of default (PD), loss given default (LGD) and exposure at default (EAD). Loans start in stage 1 with 12-month expected losses, move to stage 2 with lifetime expected losses when credit risk has increased significantly, and to stage 3 when credit-impaired. Forward-looking information must be reflected. A good scorecard feeds the PD component, but its output usually needs adjusting to a point-in-time, forward-looking view.</p>
+<h3>Governance that auditors and regulators expect</h3>
+<p>A written model document, a named owner, regular monitoring, back-testing, and a log of manual overrides. Use credit reference bureau data only with the borrower's consent and within the data-sharing rules that apply to you.</p>
+<p>The Credit risk tab on this site runs an illustrative scorecard. It uses demonstration coefficients, which is exactly why a real model is fitted on your own repayment data.</p>`,
+src:[['IFRS 9 Financial Instruments (IFRS Foundation)','']]},
+{id:'ifrs17-data-readiness',cat:'Actuarial',m:7,tl:'Try the reserving tool',tool:'Actuarial',t:'IFRS 17 data readiness: what insurers need in place',x:'The standard is the easy part. Here is the data, controls and reporting that make it work every period.',
+b:`<p>IFRS 17 has applied to insurers' reporting periods beginning on or after 1 January 2023 and replaced IFRS 4. Many insurers have found that the hardest part is not the standard itself but the data behind it.</p>
+<h3>What the standard asks for</h3>
+<p>Contracts are grouped into portfolios and then into groups by expected profitability and by issue year, known as annual cohorts. Each group is measured from fulfilment cash flows, which are the present value of expected future cash flows plus a risk adjustment for non-financial risk, together with a contractual service margin (CSM) that represents unearned profit. Most contracts use the general measurement model. The premium allocation approach is a simplification available mainly where coverage is one year or less, and the variable fee approach applies to contracts with direct participation features.</p>
+<h3>Data you will need</h3>
+<ul><li>Policy-level records with issue date, coverage period, product, premium and the fields used to assign each contract to a group</li><li>Expected cash flow projections with documented assumptions</li><li>Discount curves and their source</li><li>Claims data that supports development triangles for the liability for incurred claims</li><li>Reinsurance contract mappings</li><li>Reconciliations that tie opening and closing balances back to the general ledger</li></ul>
+<h3>Practical steps</h3>
+<ul><li><b>Inventory</b> every data source and name an owner for each</li><li><b>Define</b> each field once, in a data dictionary</li><li><b>Automate</b> extraction and validation so checks for completeness, duplicates and ledger totals run every period</li><li><b>Reproduce:</b> keep versioned calculations so an auditor can rerun any number</li><li><b>Document</b> assumptions and sign-offs</li></ul>
+<p>Brainford builds these pipelines and reporting workbooks with the audit trail already in place. The Actuarial tab on this site shows the kind of calculation that sits behind the liability for incurred claims.</p>`,
+src:[['IFRS 17 Insurance Contracts (IFRS Foundation)','']]},
+{id:'chain-ladder-reserving',cat:'Actuarial',m:6,tl:'Try the reserving tool',tool:'Actuarial',t:'Chain-ladder reserving in plain language, and when not to rely on it',x:'The standard starting point for claims reserves: how it works, what it assumes and where it breaks down.',
+b:`<p>The chain-ladder method is the usual starting point for estimating how much more insurers will pay on claims that have already happened. The idea is simple: older accident years show how newer years are likely to develop.</p>
+<h3>How it works</h3>
+<p>Arrange cumulative claims in a triangle, with accident years down the side and development periods across the top. For each period, divide the total at the next period by the total at this one, using only the years that have both. These are the development factors. Multiplying the remaining factors for an accident year gives its cumulative development factor (CDF). The latest claims times the CDF is the projected ultimate, and the reserve is the ultimate minus what has already been recorded.</p>
+<h3>What it assumes</h3>
+<ul><li>Past development patterns will continue</li><li>Claims handling and settlement speed are stable</li><li>The mix of business has not changed much</li><li>There is enough history, especially in the later periods</li></ul>
+<h3>When to be careful</h3>
+<ul><li>Recent years with little data, where one factor can swing the result</li><li>Large or unusual claims</li><li>Changes in claims processing, or high inflation</li><li>Long-tail classes where the final factors rest on very few data points</li></ul>
+<p>In those cases actuaries often blend chain ladder with the Bornhuetter-Ferguson method, which adds an expected loss ratio, or use the Cape Cod method, or model frequency and severity separately.</p>
+<h3>Good practice</h3>
+<ul><li>Run paid and incurred triangles and compare them</li><li>Check that the factors make sense and explain outliers</li><li>Document assumptions and keep a review trail</li><li>Under IFRS 17, remember that the liability for incurred claims also needs a risk adjustment on top of the best estimate</li></ul>
+<p>The Actuarial tab on this site runs a chain-ladder calculation on a triangle you paste in.</p>`,src:[]},
+{id:'automate-monthly-reporting',cat:'Data',m:5,tl:'Try the data analyser',tool:'Analytics',t:'Automating your monthly management report',x:'Connect your POS, accounting and payment data once, and let the report build itself with controls built in.',
+b:`<p>Many finance teams still build the monthly management report by hand: export, copy, paste, fix, repeat. Automating it saves days every month and, more importantly, makes the numbers repeatable.</p>
+<h3>The pipeline</h3>
+<ul><li><b>Collect</b> sales from your POS, invoices and ledgers from your accounting system, and payments from M-Pesa and bank statements</li><li><b>Validate</b> completeness, duplicates, date ranges and that totals match the ledger</li><li><b>Transform</b> names and categories once, applying business rules in code instead of by hand</li><li><b>Report</b> with a dashboard and a PDF or Excel pack on a schedule</li><li><b>Review:</b> a person signs off before it is sent</li></ul>
+<h3>Controls to build in</h3>
+<ul><li>Reconciliation totals shown on every report</li><li>Version-controlled code, so any past report can be reproduced</li><li>Access limited by role, with a log of who ran what</li><li>Alerts when a source is missing or looks unusual</li></ul>
+<h3>Tax records</h3>
+<p>Businesses in Kenya generally need to issue invoices through KRA's eTIMS, so check that your POS or accounting system produces compliant invoices and that they reconcile with your reporting data. Confirm the current requirements for your business with KRA or your accountant.</p>
+<h3>Start small</h3>
+<p>Automate one report first, usually the monthly sales and cash summary. Once it runs reliably, add the next. Python and SQL handle the pipeline, and Power BI or Metabase handle dashboards. Try the Analytics tab: paste a CSV to see summary statistics and a trend forecast.</p>`,
+src:[['KRA eTIMS guidance (Kenya Revenue Authority)','']]}
+];
+var CATS=['All'].concat(POSTS.map(function(p){return p.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+function pcard(p){return '<article class="bl"><div class="ph">'+chart+'</div><div class="bd">'+p.cat+'</div><div class="bb"><div class="bm"><span>By Brainford</span><span>'+p.m+' min read</span></div><h4><a href="#post-'+p.id+'">'+esc(p.t)+'</a></h4><p>'+esc(p.x)+'</p><a class="r" href="#post-'+p.id+'">Read article &rarr;</a></div></article>'}
+function showCat(c){$('bg3').innerHTML=POSTS.filter(function(p){return c==='All'||p.cat===c}).map(pcard).join('');[].forEach.call($('bpills').children,function(b){b.setAttribute('aria-pressed',b.dataset.c===c)})}
+$('bpills').innerHTML=CATS.map(function(c){return '<button class="pill" type="button" data-c="'+c+'" aria-pressed="false">'+c+'</button>'}).join('');
+$('bpills').onclick=function(e){if(e.target.dataset.c)showCat(e.target.dataset.c)};showCat('All');
+$('fpp').innerHTML=POSTS.slice(0,3).map(function(p){return '<li><a href="#post-'+p.id+'">'+esc(p.t)+'</a><span>'+p.cat+' &middot; '+p.m+' min read</span></li>'}).join('');
+try{var ld=document.createElement('script');ld.type='application/ld+json';ld.text=JSON.stringify({'@context':'https://schema.org','@type':'Blog','name':'Brainford insights','blogPost':POSTS.map(function(p){return{'@type':'BlogPosting','headline':p.t,'description':p.x,'datePublished':'2026-12-12','articleSection':p.cat,'author':{'@type':'Organization','name':'Brainford Holdings Limited'}}})}).replace(/</g,'\\u003c');document.head.appendChild(ld)}catch(e){}
+var rd=document.createElement('div');rd.className='rd';rd.id='rd';rd.hidden=true;rd.setAttribute('role','dialog');rd.setAttribute('aria-modal','true');rd.setAttribute('aria-labelledby','rdt');document.body.appendChild(rd);
+var baseTitle=document.title,rdFrom=null,cur2=null;
+function openPost(id){var i=-1;POSTS.forEach(function(x,k){if(x.id===id)i=k});if(i<0)return false;var p=POSTS[i];cur2=p;
+var rel=[1,2].map(function(k){return POSTS[(i+k)%POSTS.length]}).map(function(r){return '<a href="#post-'+r.id+'">'+esc(r.t)+'<small>'+r.cat+' &middot; '+r.m+' min read</small></a>'}).join('');
+var src=p.src.length?'<h3>Standards and sources</h3><ul class="src">'+p.src.map(function(s){return '<li>'+(s[1]?'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>':esc(s[0]))+'</li>'}).join('')+'</ul>':'';
+if(rd.hidden)rdFrom=document.activeElement;
+rd.innerHTML='<div class="rdh"><button class="btn alt" type="button" id="rdb">&larr; Back to blog</button><a class="btn" href="#lead">Get a quote</a></div><article class="art"><div class="meta">'+p.cat+' &middot; '+p.m+' min read &middot; 12 December 2026</div><h1 id="rdt">'+esc(p.t)+'</h1>'+p.b+'<div class="note">General information only, not legal, tax or financial advice. Rules change, so confirm your position with a qualified adviser. Last reviewed December 2026.</div>'+src+'<div class="acts"><button class="btn" type="button" id="rd1">'+p.tl+'</button> <button class="btn alt" type="button" id="rd2">Talk to us about this</button> <a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.t+' - Brainford '+location.href.split('#')[0]+'#post-'+p.id)+'">Share on WhatsApp</a></div><h3>Keep reading</h3><div class="rel">'+rel+'</div></article>';
+rd.hidden=false;document.body.classList.add('noscroll');rd.scrollTop=0;document.title=p.t+' | Brainford';$('rdb').focus();return true}
+function closeReader(){if(rd.hidden)return;rd.hidden=true;rd.innerHTML='';document.body.classList.remove('noscroll');document.title=baseTitle;if(rdFrom&&rdFrom.focus)rdFrom.focus()}
+function route(){var m=/^#post-([a-z0-9-]+)$/.exec(location.hash);if(!(m&&openPost(m[1])))closeReader()}
+rd.addEventListener('click',function(e){var t=e.target;if(t.id==='rdb')location.hash='blog';else if(t.id==='rd1'){draw(cur2.tool);location.hash='projects'}else if(t.id==='rd2'){cta(cur2.tool,'Read: '+cur2.t);location.hash='lead'}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rd.hidden&&$('pv').hidden)location.hash='blog'});
+addEventListener('hashchange',route);route();
 /* newsletter (not connected) */
 $('nf').addEventListener('submit',function(e){e.preventDefault();var m=$('nm');m.classList.add('show');m.textContent=/^\S+@\S+\.\S+$/.test($('em').value)?'Thanks. Sign-up is not connected yet, so email hello@brainford.example for now.':'Please enter a valid email address.'});
 /* language: English / Kiswahili */
