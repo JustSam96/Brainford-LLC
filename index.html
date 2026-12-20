@@ -316,12 +316,68 @@ body.noscroll{overflow:hidden}
 .hx:hover{background:rgba(255,255,255,.18)}
 .hstripe{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:4px;z-index:300;background:var(--hs,var(--grad));pointer-events:none}
 .hdr{top:var(--hb,env(safe-area-inset-top,0px))}
+/* assistant */
+.asb{position:fixed;left:16px;bottom:calc(16px + var(--bar) + env(safe-area-inset-bottom,0px));z-index:79;display:flex;align-items:center;gap:8px;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px var(--hf);cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.asb svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.asp{position:fixed;left:16px;bottom:calc(72px + var(--bar) + env(safe-area-inset-bottom,0px));z-index:88;width:min(380px,calc(100% - 32px));height:min(540px,calc(100% - 150px - var(--bar)));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+.ash{background:var(--grad);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font:600 16px var(--hf)}
+.ash small{display:block;font:400 12px var(--bf);opacity:.92}
+.ash button{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font:500 13px var(--bf)}
+.asl{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.am{max-width:90%;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.am.b{background:var(--gray);color:var(--head);align-self:flex-start;border-bottom-left-radius:4px}
+.am.u{background:var(--grad);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.aa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.ach{padding:7px 12px;border-radius:999px;border:1px solid var(--teal);color:var(--teal);background:transparent;font:500 13px var(--bf);cursor:pointer;text-decoration:none;display:inline-block}
+.ach:hover{background:var(--teal);color:#fff}
+.asf{border-top:1px solid var(--line);padding:10px;display:flex;gap:8px}
+.asf input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--head);font:16px var(--bf)}
+.asf button{border:0;background:var(--grad);color:#fff;border-radius:8px;padding:0 16px;font:600 15px var(--hf);cursor:pointer}
+.asn{font-size:11.5px;padding:0 12px 8px;color:var(--text);line-height:1.4}
+@media(max-width:900px){.asp{left:8px;right:8px;width:auto;height:min(72vh,calc(100% - 110px - var(--bar)))}}
+/* holiday flash */
+.hol{flex-wrap:wrap}
+.hol::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%) 0 0/250% 100%;animation:hshine 4.5s linear infinite;pointer-events:none}
+@keyframes hshine{from{background-position:150% 0}to{background-position:-100% 0}}
+.hol .hi{background:none;border:0;padding:0;color:inherit;cursor:pointer;font-size:26px;line-height:1;display:inline-block;animation:hbob 2.2s ease-in-out infinite}
+@keyframes hbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+.hbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.hbt{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:4px 13px;font:500 13px var(--bf);cursor:pointer}
+.hbt:hover{background:rgba(255,255,255,.32)}
+.hstripe{background-size:600px 100%;animation:hrun 8s linear infinite}
+@keyframes hrun{to{background-position:600px 0}}
+#hfx{position:fixed;inset:0;width:100%;height:100%;z-index:43;pointer-events:none}
+/* garlands under the banner */
+.hdeco{position:absolute;left:0;right:0;top:var(--hb,0px);height:36px;z-index:44;pointer-events:none;overflow:hidden}
+.hdeco.lights{background:linear-gradient(#1b1b1b,#1b1b1b) 0 0/100% 2px no-repeat}
+.hdeco.lights::before,.hdeco.lights::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:80px 36px}
+.hdeco.lights::before{background-image:radial-gradient(circle at 10px 9px,#ff4d4d 0 5px,rgba(255,77,77,.4) 6px,transparent 14px),radial-gradient(circle at 50px 9px,#3dff8a 0 5px,rgba(61,255,138,.4) 6px,transparent 14px);animation:htw 1.3s ease-in-out infinite alternate}
+.hdeco.lights::after{background-image:radial-gradient(circle at 30px 9px,#ffd24d 0 5px,rgba(255,210,77,.4) 6px,transparent 14px),radial-gradient(circle at 70px 9px,#4db8ff 0 5px,rgba(77,184,255,.4) 6px,transparent 14px);animation:htw 1.3s ease-in-out infinite alternate-reverse}
+@keyframes htw{from{opacity:.35}to{opacity:1}}
+.hdeco.bunting{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));background:
+ linear-gradient(#222,#222) 0 0/100% 2px no-repeat,
+ conic-gradient(from 330deg at 20px 100%,#111 60deg,transparent 0) 0 2px/160px 34px repeat-x,
+ conic-gradient(from 330deg at 60px 100%,#e0212d 60deg,transparent 0) 0 2px/160px 34px repeat-x,
+ conic-gradient(from 330deg at 100px 100%,#fff 60deg,transparent 0) 0 2px/160px 34px repeat-x,
+ conic-gradient(from 330deg at 140px 100%,#0a9a3c 60deg,transparent 0) 0 2px/160px 34px repeat-x}
+.hdeco.emo{font-size:22px;line-height:36px;white-space:nowrap;text-shadow:0 0 10px var(--had,#fff)}
+.hdeco.emo b{display:inline-block;font-weight:400;margin:0 11px;animation:htk 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.17s)}
+@keyframes htk{0%,100%{transform:translateY(0) scale(1);opacity:.85}50%{transform:translateY(3px) scale(1.25) rotate(12deg);opacity:1}}
+/* hero glow in the holiday colour */
+[data-hol] .slide{background:radial-gradient(circle at 85% 10%,color-mix(in srgb,var(--had) 40%,transparent),transparent 48%),radial-gradient(circle at 8% 90%,color-mix(in srgb,var(--had) 22%,transparent),transparent 40%),var(--navy)}
+[data-hol] .hero h1{text-shadow:0 0 28px color-mix(in srgb,var(--had) 55%,transparent)}
+[data-hol] .hero .hs{color:var(--had)}[data-hol] .hero .hs::before{background:var(--had)}
+@keyframes hglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--had) 60%,transparent)}50%{box-shadow:0 0 22px 6px color-mix(in srgb,var(--had) 55%,transparent)}}
+[data-hol] .hero .btn{animation:hglow 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hol::after,.hol .hi,.hstripe,.hdeco,.hdeco *,.hdeco::before,.hdeco::after,[data-hol] .hero .btn{animation:none!important}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="hstripe" id="hstripe" hidden></div>
-<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><span class="hi" id="hi" aria-hidden="true"></span><p id="hm"></p><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
+<div class="hdeco" id="hdeco" hidden aria-hidden="true"></div>
+<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><button class="hi" id="hi" type="button" aria-label="Celebrate with confetti"></button><p id="hm"></p><span class="hbs"><button class="hbt" id="hfxt" type="button" aria-pressed="true">Effects: on</button><button class="hbt" id="hsh" type="button">Share greeting</button></span><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
 
 <header class="hdr" id="top">
  <div class="hbox">
@@ -346,7 +402,7 @@ body.noscroll{overflow:hidden}
 <button class="totop" id="totop" type="button" aria-label="Back to top">&uarr;</button>
 <div class="mbar"><a class="btn" href="#lead">Get a quote</a><a class="btn alt" href="tel:+254741014577">Call</a></div>
 <div class="cbn" id="cbn" hidden role="region" aria-label="Privacy notice"><p>This site stores your theme choice and any enquiry you send in your browser. <a href="#" class="pvl">Privacy notice</a></p><button class="btn" id="cok" type="button">OK</button></div>
-<div class="mdl" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="mbx"><button class="mx2" id="pvx" type="button">Close</button><h3 id="pvt">Privacy notice</h3><p class="nt"><i>Draft. Have a lawyer review it before launch.</i></p><h4>Who we are</h4><p>Brainford Holdings Limited is responsible for the information collected on this site. Contact: <b id="pvm"></b></p><h4>What we collect</h4><p>The name, email, phone, company and message you enter in the enquiry form, plus a short summary of any tool result you choose to send us. The calculators and CSV analysis run in your browser. The numbers and files you enter into them are not uploaded.</p><h4>Why we use it, and for how long</h4><p>To reply to your enquiry and prepare a proposal. We keep it only as long as needed for that purpose and any resulting contract.</p><h4>On your device</h4><p>This site stores your theme and language choice, your tool inputs and any enquiry you send in your browser&rsquo;s local storage. Clear your browser data to remove them.</p><h4>Your rights</h4><p>Under the Kenya Data Protection Act, 2019 you may ask to see, correct or delete your personal data, or object to how it is used. Email us and we will respond. You may also complain to the Office of the Data Protection Commissioner.</p></div></div>
+<div class="mdl" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="mbx"><button class="mx2" id="pvx" type="button">Close</button><h3 id="pvt">Privacy notice</h3><p class="nt"><i>Draft. Have a lawyer review it before launch.</i></p><h4>Who we are</h4><p>Brainford Holdings Limited is responsible for the information collected on this site. Contact: <b id="pvm"></b></p><h4>What we collect</h4><p>The name, email, phone, company and message you enter in the enquiry form, plus a short summary of any tool result you choose to send us. The calculators and CSV analysis run in your browser. The numbers and files you enter into them are not uploaded. Messages typed into the chat assistant are handled in your browser. If you give the assistant your details to request a quote, they are treated like an enquiry-form submission.</p><h4>Why we use it, and for how long</h4><p>To reply to your enquiry and prepare a proposal. We keep it only as long as needed for that purpose and any resulting contract.</p><h4>On your device</h4><p>This site stores your theme and language choice, your tool inputs and any enquiry you send in your browser&rsquo;s local storage. Clear your browser data to remove them.</p><h4>Your rights</h4><p>Under the Kenya Data Protection Act, 2019 you may ask to see, correct or delete your personal data, or object to how it is used. Email us and we will respond. You may also complain to the Office of the Data Protection Commissioner.</p></div></div>
 
 
 <main id="main">
@@ -694,6 +750,92 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rd.hidden&
 addEventListener('hashchange',route);route();
 /* newsletter (not connected) */
 $('nf').addEventListener('submit',function(e){e.preventDefault();var m=$('nm');m.classList.add('show');m.textContent=/^\S+@\S+\.\S+$/.test($('em').value)?'Thanks. Sign-up is not connected yet, so email info@brainford.co.ke for now.':'Please enter a valid email address.'});
+/* assistant: guided chat with lead capture. Set ASSISTANT_ENDPOINT to add AI answers (see assistant-api.js) */
+var ASSISTANT_ENDPOINT='';
+var KB=[
+['greet','hello|hi|hey|habari|jambo|mambo|good morning|good afternoon|good evening','Hello! I am the Brainford assistant. Ask me about our services, tools, pricing or how we work, or tell me about your project.',[['What services do you offer?','ask:What services do you offer?'],['Try a tool','ask:Which tools can I try?'],['Get a quote','quote']]],
+['thanks','thank|thanks|asante|shukran','You are welcome! Is there anything else I can help with?',[['Get a quote','quote'],['Talk to a person','ask:How can I contact you?']]],
+['services','service|what do you do|what do you offer|provide|capabilit','Brainford offers six services: fintech software development, mobile and web applications, actuarial services, risk analysis, data analytics, and financial and IT consulting. Which one interests you?',[['Fintech software','ask:Tell me about fintech software'],['Actuarial','ask:Tell me about actuarial services'],['Risk and credit','ask:Tell me about credit risk'],['Data and reporting','ask:Tell me about data analytics'],['Consulting','ask:Tell me about consulting']]],
+['fintech','fintech|lending app|wallet|software|mobile app|web app|develop|mvp|build an app|android|ios','We build lending, wallet, savings and payment platforms, plus customer apps for Android, iOS and the web, with KYC, ledgers and M-Pesa integration. With the scope agreed, a first version usually takes around eight weeks.',[['Planning a lending app','post:lending-app-kenya-checklist'],['Loan calculator','tool:Lending'],['Estimate my project','tool:Quote']]],
+['actuarial','actuar|reserv|premium|pricing model|ifrs 17|ifrs17|insurer|insurance|claims|triangle|chain ladder|chain-ladder','Our actuarial services cover pricing, reserving, valuation, product design and regulatory reporting for insurers and pension schemes. You can try a chain-ladder reserving calculation and premium pricing on this page.',[['Try the reserving tool','tool:Actuarial'],['IFRS 17 data readiness','post:ifrs17-data-readiness'],['Chain-ladder explained','post:chain-ladder-reserving']]],
+['risk','credit|scorecard|scoring|risk|default|ifrs 9|ifrs9|provision|expected loss|stress','We build credit scorecards, portfolio risk dashboards and stress tests, with documented assumptions that your board and auditors can follow. The page has an illustrative scorecard you can try.',[['Try the scorecard','tool:Credit risk'],['Credit scoring article','post:credit-scoring-ifrs9']]],
+['data','data|analytic|dashboard|report|power bi|forecast|csv|automat|pipeline','We turn scattered records into clear answers: data pipelines, dashboards, forecasts and monthly reports that refresh themselves. You can paste a CSV into the analyser on this page for summary statistics and a trend forecast.',[['Try the data analyser','tool:Analytics'],['Automating monthly reports','post:automate-monthly-reporting']]],
+['consulting','consult|advis|strategy|cloud|architecture|vendor|systems selection|digital roadmap|unit economics','Our financial and IT consulting covers product strategy, unit economics, regulatory readiness, architecture and security reviews, cloud set-up and vendor selection.',[['Get a quote','quote']]],
+['pricing','price|cost|how much|quote|budget|fee|charge|expensive|cheap','Packages have a fixed price after a short scoping call, and custom work is quoted by milestone. The project estimator gives an indicative range, or I can take your details so the team can send a quote.',[['Open the estimator','tool:Quote'],['Get a quote','quote']]],
+['timeline','how long|timeline|duration|weeks|deadline|turnaround|when can','A first version of a lending app usually takes around eight weeks once scope is agreed. Other projects depend on scope and data readiness, and the proposal states the timeline.',[['Estimate my project','tool:Quote'],['Get a quote','quote']]],
+['clients','who do you work|client|industry|industries|sacco|bank|microfinance|startup|sme','We work with banks, SACCOs, microfinance institutions, insurers, fintech start-ups and SMEs that need software, risk analysis or data support.',[['Get a quote','quote']]],
+['security','secur|privacy|data protection|odpc|confidential|nda|safe|encrypt','We build with data protection and security in mind: encryption, role-based access, multi-factor authentication and audit logs. We sign NDAs and work within the Kenya Data Protection Act. Our article has a practical checklist.',[['Data protection checklist','post:data-protection-fintech-kenya'],['Privacy notice','privacy']]],
+['regulation','licen|regulat|cbk|central bank|sasra|ira|complian|legal|law','We can advise on readiness, but we do not give legal advice, so confirm licensing with a lawyer or the regulator. Rules for non-bank lenders changed in 2026, and our lending article explains the changes.',[['Lending app checklist','post:lending-app-kenya-checklist']]],
+['payments','mpesa|m-pesa|daraja|payment|card|stk|aggregator|bank transfer','We integrate M-Pesa, cards and bank transfers, directly or through payment aggregators, depending on what suits your business. We design for late or repeated callbacks and daily reconciliation.',[['Lending app checklist','post:lending-app-kenya-checklist']]],
+['ownership','own|source code|intellectual|ip rights|who owns','You do. We hand over source code and documentation once the final invoice is paid, unless agreed otherwise in writing.',[]],
+['process','process|how do you work|steps|how does it work|get started|begin','We work in three steps. First we discover your goals and data and agree a written scope and quote. Then we build in short sprints with a demo every two weeks. Finally we launch, train your team and stay on for monitoring and reporting.',[['Get a quote','quote']]],
+['support','support|maintenance|after launch|monitor|training','After launch we deploy, train your team and stay on for monitoring and reporting. Ask us about a support plan in your proposal.',[]],
+['tools','tool|calculator|demo|try|sample|trial','You can try five working tools on this page: a loan calculator, a credit scorecard, a reserving and pricing tool, a data analyser and a project estimator. Nothing you enter is uploaded.',[['Loan calculator','tool:Lending'],['Credit scorecard','tool:Credit risk'],['Reserving and pricing','tool:Actuarial'],['Data analyser','tool:Analytics'],['Project estimator','tool:Quote']]],
+['blog','blog|article|read|guide|learn|insight','Here are some of our latest articles.',[['Lending app checklist','post:lending-app-kenya-checklist'],['Data protection checklist','post:data-protection-fintech-kenya'],['Credit scoring and IFRS 9','post:credit-scoring-ifrs9'],['IFRS 17 data readiness','post:ifrs17-data-readiness']]],
+['language','swahili|kiswahili|language|english','You can switch the page between English and Kiswahili with the language button.',[['Switch language','lang']]],
+['careers','career|job|hire|hiring|intern|vacanc|partner|collaborat','Please email us at info@brainford.co.ke with a short note and your CV or proposal, and the team will get back to you.',[['Email us','mail']]],
+['about','about|who are you|brainford|company|founder|mission','Brainford Holdings Limited combines software engineering with actuarial and financial expertise. Our motto is Innovating Today. Transforming Tomorrow.',[['Our services','ask:What services do you offer?'],['Get a quote','quote']]],
+['location','where|location|office|address|based|nairobi','We are based in Nairobi, Kenya. Message us on WhatsApp or email to discuss how we can work with you.',[['WhatsApp us','wa'],['Email us','mail']]],
+['contact','contact|phone|call|whatsapp|email|reach|talk to|speak|human|person|agent|someone','You can reach us on WhatsApp or call +254 741 014 577 (main) or +254 791 377 409, or email info@brainford.co.ke. We reply to enquiries within one working day.',[['WhatsApp +254 741 014 577','wa'],['WhatsApp +254 791 377 409','wa2'],['Call us','tel'],['Email us','mail']]]
+];
+var asM=[],asFlow=null,asOpen=false,asTopics=[],asSeen=false;
+function asNorm(t){return ' '+String(t).toLowerCase().replace(/[^a-z0-9+\s-]/g,' ').replace(/\s+/g,' ').trim()+' '}
+function asMatch(t){var q=asNorm(t),tk=q.trim().split(' '),best=null,bs=0;
+KB.forEach(function(e){var s=0;e[1].split('|').forEach(function(kw){if(kw.indexOf(' ')>-1||kw.indexOf('-')>-1){if(q.indexOf(' '+kw)>-1)s+=2}else if(kw.length<=3){if(tk.indexOf(kw)>-1)s+=2}else tk.forEach(function(w){if(w.indexOf(kw)===0)s+=w===kw?2:1})});
+if(e[0]==='greet'&&tk.length>4)s=0;if(s>bs){bs=s;best=e}});return bs>0?best:null}
+var asEl={};
+function asBuild(){var b=document.createElement('button');b.className='asb';b.id='asb';b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','asp');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask Brainford</span>';
+var p=document.createElement('div');p.className='asp';p.id='asp';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Brainford assistant');
+p.innerHTML='<div class="ash"><div>Brainford assistant<small>Quick answers, tools and quotes</small></div><button type="button" id="asx">Close</button></div><div class="asl" id="asl" role="log" aria-live="polite"></div><div class="asn">Automated assistant. It cannot give legal or financial advice. For a quote or advice, talk to our team.</div><form class="asf" id="asf" autocomplete="off"><input id="asi" type="text" maxlength="400" placeholder="Type your question" aria-label="Type your question"><button type="submit">Send</button></form>';
+document.body.appendChild(b);document.body.appendChild(p);asEl={b:b,p:p,l:$('asl'),i:$('asi')};
+b.onclick=function(){asToggle(!asOpen)};$('asx').onclick=function(){asToggle(false);b.focus()};
+$('asf').onsubmit=function(e){e.preventDefault();var v=asEl.i.value.trim();if(!v)return;asEl.i.value='';asUser(v);asRespond(v)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&asOpen&&$('pv').hidden&&$('rd').hidden){asToggle(false);asEl.b.focus()}})}
+function asToggle(on){asOpen=on;asEl.p.hidden=!on;asEl.b.setAttribute('aria-expanded',on);if(on){if(!asSeen){asSeen=true;asBot(lang==='sw'?'Karibu! Mimi ni msaidizi wa Brainford. Naweza kujibu maswali kuhusu huduma zetu, zana na bei. Samahani, ninajibu kwa Kiingereza kwa sasa.':'Hi! I am the Brainford assistant. Ask me about our services, tools, pricing or how we work, or tell me about your project.',[['What services do you offer?','ask:What services do you offer?'],['Try a tool','ask:Which tools can I try?'],['Get a quote','quote'],['Talk to a person','ask:How can I contact you?']])}setTimeout(function(){asEl.i.focus()},50)}}
+function asClear(){[].forEach.call(asEl.l.querySelectorAll('.aa'),function(n){n.remove()})}
+function asScroll(){asEl.l.scrollTop=asEl.l.scrollHeight}
+function asUser(t){asClear();var d=document.createElement('div');d.className='am u';d.textContent=t;asEl.l.appendChild(d);asM.push({role:'user',content:t});if(!asFlow)asTopics.push(t);asScroll()}
+function asBot(t,acts){var d=document.createElement('div');d.className='am b';var s=document.createElement('span');s.textContent=t;d.appendChild(s);
+if(acts&&acts.length){var a=document.createElement('div');a.className='aa';acts.forEach(function(x){var k=x[1],el;
+if(k==='wa'||k==='wa2'||k==='mail'||k==='tel'){el=document.createElement('a');el.className='ach';el.textContent=x[0];
+if(k==='wa'||k==='wa2'){el.href='https://wa.me/'+(k==='wa'?WA:WA2)+'?text='+encodeURIComponent('Hello Brainford, I have a question.');el.target='_blank';el.rel='noopener'}else if(k==='mail')el.href='mailto:'+MAIL;else el.href='tel:+'+WA}
+else{el=document.createElement('button');el.type='button';el.className='ach';el.textContent=x[0];el.onclick=function(){asAct(k,x[0])}}a.appendChild(el)});d.appendChild(a)}
+asEl.l.appendChild(d);asM.push({role:'assistant',content:t});asScroll()}
+function asSmall(){return innerWidth<900}
+function asAct(k,label){
+if(k.indexOf('ask:')===0){var q=k.slice(4);asUser(q);asRespond(q)}
+else if(k.indexOf('tool:')===0){var tl=k.slice(5);draw(tl);if(asSmall())asToggle(false);location.hash='projects';asClear();asBot('I opened the '+label.toLowerCase()+' on the page. When you have a result, use "Send me this result" to share it with us.',[['Get a quote','quote']])}
+else if(k.indexOf('post:')===0){if(asSmall())asToggle(false);location.hash='post-'+k.slice(5)}
+else if(k==='quote'){asUser(label);asStartFlow()}
+else if(k==='lang'){var lb=document.querySelector('.lang');if(lb)lb.click()}
+else if(k==='privacy'){pvShow(true)}
+else if(k.indexOf('need:')===0&&asFlow&&asFlow.s==='need'){asUser(label);asFlow.d.pkg=k.slice(5);asFlow.d.need=label;asFlow.s='name';asBot('Great. What is your name?',[['Cancel','cancel']])}
+else if(k==='skip'&&asFlow&&asFlow.s==='phone'){asUser('Skip');asFinish('')}
+else if(k==='cancel'){asUser('Cancel');asFlow=null;asBot('No problem. I have not saved anything. What else can I help with?',[['What services do you offer?','ask:What services do you offer?']])}}
+function asStartFlow(){asFlow={s:'need',d:{}};asBot('Happy to help you get started. What do you need?',[['Fintech or app build','need:Lending'],['Actuarial or IFRS 17','need:Actuarial'],['Credit risk or scoring','need:Credit risk'],['Data, dashboards or reporting','need:Analytics'],['Consulting or something else','need:General enquiry'],['Cancel','cancel']])}
+function asFlowText(v){var f=asFlow,d=f.d;
+if(/^(cancel|stop|exit|quit)$/i.test(v)){asAct('cancel','Cancel');return}
+if(f.s==='need'){asBot('Please choose one of the options above, or press Cancel.');return}
+if(f.s==='name'){d.name=v.slice(0,80);f.s='email';asBot('Thanks, '+d.name+'. What is the best email address for you? We will use your details only to respond to this enquiry.',[['Privacy notice','privacy'],['Cancel','cancel']]);return}
+if(f.s==='email'){if(!/^\S+@\S+\.\S+$/.test(v)){asBot('That email does not look right. Please enter it like name@company.com.',[['Cancel','cancel']]);return}d.email=v;f.s='phone';asBot('And a phone or WhatsApp number? This is optional.',[['Skip','skip'],['Cancel','cancel']]);return}
+if(f.s==='phone'){asFinish(v)}}
+function asFinish(phone){var f=asFlow,d=f.d,s=20,em=d.email;
+if(!/@(gmail|yahoo|hotmail|outlook|icloud|live)\./i.test(em))s+=25;if(phone.replace(/\D/g,'').length>=9)s+=20;s+=15;
+var topics=asTopics.slice(-3).join('; ').slice(0,200),L={id:Date.now(),at:new Date().toISOString().slice(0,16).replace('T',' '),name:d.name,email:em,phone:phone,company:'',pkg:d.pkg,ctx:'Assistant chat: '+d.need,time:'Any time',msg:topics,score:s,stage:'New'},a=leads();a.unshift(L);var ok=save(a);inbox();
+var body='Name: '+L.name+'\nEmail: '+L.email+'\nPhone: '+L.phone+'\nPackage: '+L.pkg+'\nNeed: '+d.need+'\nChat topics: '+topics;asFlow=null;
+var m=document.createElement('div');
+asBot('Thank you, '+d.name+'. '+(ok?'Your request is saved on this device. ':'')+'To get it to our team right now, send it by email or WhatsApp. We reply within one working day.');
+var a2=document.createElement('div');a2.className='aa';a2.innerHTML='<a class="ach" href="mailto:'+MAIL+'?subject='+encodeURIComponent('Brainford enquiry: '+L.pkg)+'&body='+encodeURIComponent(body)+'">Email it to Brainford</a><a class="ach" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(body)+'">Send on WhatsApp</a>';
+asEl.l.lastChild.appendChild(a2);asScroll()}
+function asRespond(v){
+if(asFlow){asFlowText(v);return}
+if(/\b(quote|proposal|start a project|hire you|work with you|get started)\b/i.test(v)&&!/how much|price|cost/i.test(v)){asStartFlow();return}
+var e=asMatch(v);
+if(!e&&ASSISTANT_ENDPOINT){fetch(ASSISTANT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:asM.slice(-10)})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){asBot(String(j.reply||'').slice(0,1200)||'Sorry, I could not answer that.',[['Get a quote','quote'],['Talk to a person','ask:How can I contact you?']])}).catch(function(){asFallback()});return}
+if(!e){asFallback();return}
+setTimeout(function(){asBot(e[2],e[3])},220)}
+function asFallback(){asBot('I am not sure I can answer that well. Here is what I can help with, or you can talk to our team directly.',[['Our services','ask:What services do you offer?'],['Try a tool','ask:Which tools can I try?'],['Pricing','ask:How much does it cost?'],['Get a quote','quote'],['Talk to a person','ask:How can I contact you?']])}
+asBuild();
 /* holiday themes: Kenyan public holidays and major religious observances */
 var HOL_NOTE='Enquiries sent today are answered on the next working day.';
 var HP={flag:{g:['#006600','#bb0000'],a:'#00733c',ad:'#5fe08f',s:'#000 0 33.3%,#bb0000 33.3% 66.6%,#006600 66.6%'},xmas:{g:['#0b6b3a','#b3122a'],a:'#b3122a',ad:'#ff8a8a',s:'#b3122a,#fff,#0b6b3a,#fff,#b3122a'},gold:{g:['#1b2a56','#8a6200'],a:'#8a6200',ad:'#f2c14e',s:'#8a6200,#f2c14e,#1b2a56'},red:{g:['#7a1010','#c0392b'],a:'#b3202a',ad:'#ff8a80',s:'#7a1010,#c0392b'},green:{g:['#0b5c2e','#1f7a44'],a:'#1f7a44',ad:'#6fe0a0',s:'#0b5c2e,#6fe0a0'},purple:{g:['#4b2a86','#7a4fb8'],a:'#6b3fa8',ad:'#c9aaf7',s:'#4b2a86,#c9aaf7'},dark:{g:['#2b1b4a','#5a3a8a'],a:'#5a3a8a',ad:'#c4acf0',s:'#2b1b4a,#5a3a8a'},eid:{g:['#0b5d44','#8a6200'],a:'#0b6b4f',ad:'#58d9ad',s:'#0b5d44,#f2c14e,#0b5d44'},diwali:{g:['#7a1f00','#b85500'],a:'#b85500',ad:'#ffb259',s:'#b85500,#ffd27a,#b85500'},holi:{g:['#b0176a','#5b2fa8'],a:'#b0176a',ad:'#ff9ccf',s:'#e91e8c,#ffb300,#00bcd4,#7e57c2'},blue:{g:['#0b3a8a','#2a6fd6'],a:'#0b4aa8',ad:'#8ab8ff',s:'#0b3a8a,#fff,#2a6fd6'},saffron:{g:['#0b3a8a','#b85500'],a:'#b85500',ad:'#ffb259',s:'#0b3a8a,#b85500'},orth:{g:['#6b1d1d','#8a6200'],a:'#8a2a2a',ad:'#f2a07b',s:'#6b1d1d,#f2c14e'}};
@@ -754,18 +896,80 @@ var holT=holToday(),holForce=null,HA=null;window.bfHoliday=function(t){var r=hol
 function holPick(){if(holForce==='off')return null;if(holForce&&HD[holForce])return{id:holForce,c:holCtx(holT)};var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(holForce||'');if(m)return holFind(dn(+m[1],+m[2],+m[3]));return holFind(holT)}
 function holSize(){var b=$('hol');if(b.hidden)root.style.removeProperty('--hb');else root.style.setProperty('--hb',b.offsetHeight+'px')}
 function holRender(){var h=HA,b=$('hol');
-if(!h){root.removeAttribute('data-hol');['--hg','--ha','--had','--hs','--hb'].forEach(function(k){root.style.removeProperty(k)});b.hidden=true;$('hstripe').hidden=true;return}
+if(!h){root.removeAttribute('data-hol');['--hg','--ha','--had','--hs','--hb'].forEach(function(k){root.style.removeProperty(k)});b.hidden=true;$('hstripe').hidden=true;holFlashOff();return}
 var d=HD[h.id],p=HP[d.p],sw=typeof lang!=='undefined'&&lang==='sw';
 root.setAttribute('data-hol',h.id);root.style.setProperty('--hg','linear-gradient(90deg,'+p.g[0]+','+p.g[1]+')');root.style.setProperty('--ha',p.a);root.style.setProperty('--had',p.ad);root.style.setProperty('--hs','linear-gradient(90deg,'+p.s+')');
 $('hstripe').hidden=false;
 var pub=d.pub&&(h.id!=='newyear'||h.c.md===101)&&(h.id!=='christmas'||h.c.md===1225),dis=false;
 try{dis=!holForce&&localStorage.getItem('bf-hd')===h.id+'@'+holT}catch(x){}
-$('hi').textContent=d.ic;$('hm').textContent=(sw?d.sw:d.en)+(pub&&HOL_NOTE&&!sw?' '+HOL_NOTE:'');
-b.hidden=dis;holSize();requestAnimationFrame(holSize)}
+$('hi').textContent=d.ic;$('hm').textContent=(sw?d.sw:d.en)+(pub&&HOL_NOTE&&!sw?' '+HOL_NOTE:'')+holCount(h,sw);
+b.hidden=dis;holSize();requestAnimationFrame(holSize);if(dis)holFlashOff();else holFlash(h,d,sw)}
 function holApply(){HA=holPick();holRender()}
-$('hx').onclick=function(){$('hol').hidden=true;holSize();try{if(!holForce&&HA)localStorage.setItem('bf-hd',HA.id+'@'+holT)}catch(x){}};
+$('hx').onclick=function(){$('hol').hidden=true;holSize();holFlashOff();try{if(!holForce&&HA)localStorage.setItem('bf-hd',HA.id+'@'+holT)}catch(x){}};
 function holHash(){var m=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m){holForce=m[1];holApply()}else if(holForce){holForce=null;holApply()}}
 addEventListener('hashchange',holHash);addEventListener('resize',holSize);addEventListener('load',holSize);
+/* ===== holiday flash: garland, particles, countdown, share ===== */
+var RM=matchMedia('(prefers-reduced-motion:reduce)'),QUIET={goodfriday:1,yomkippur:1};
+var FXK={christmas:'snow',boxing:'snow',newyear:'fire',eid:'stars',adha:'stars',ramadan:'stars',hijri:'stars',mawlid:'stars',hanukkah:'stars',roshhashanah:'stars',passover:'stars',diwali:'sparks',holi:'powder',mazingira:'leaves'};
+var FXR={snow:.22,confetti:.6,leaves:.1,sparks:.4,stars:.2,fire:.25,powder:0};
+var FXC={flag:['#111111','#e0212d','#0a9a3c','#ffffff'],xmas:['#ffffff','#ff4d5a','#3ddc84','#ffd24d'],gold:['#ffd24d','#ffffff','#ff8a3d','#4dd2ff','#ff6b9a'],red:['#ff5a4d','#ffd24d','#ffffff'],green:['#6fe0a0','#2fbf6b','#c8f7d6'],purple:['#c9aaf7','#ffd1f0','#fff3a8','#a8ffd9'],dark:['#c4acf0','#ffffff'],eid:['#f2c14e','#ffffff','#58d9ad'],diwali:['#ffb259','#ffd27a','#ff7a1a','#fff3c4'],holi:['#e91e8c','#ffb300','#00bcd4','#7e57c2','#8bc34a','#ff5252'],blue:['#8ab8ff','#ffffff','#4d8cff'],saffron:['#ffb259','#8ab8ff','#ffffff'],orth:['#f2c14e','#f2a07b','#ffffff']};
+var fx={c:null,x:null,p:[],raf:0,end:0,kind:'',cols:FXC.xmas,acc:0,last:0,nb:0,W:0,H:0,dpr:1,id:'',ran:false,off:false};
+try{fx.off=localStorage.getItem('bf-fx')==='off'}catch(e){}
+function fxRnd(a,b){return a+Math.random()*(b-a)}
+function fxPick(a){return a[Math.floor(Math.random()*a.length)]}
+function fxSize(){if(!fx.c)return;fx.dpr=Math.min(devicePixelRatio||1,2);fx.W=innerWidth;fx.H=innerHeight;fx.c.width=Math.round(fx.W*fx.dpr);fx.c.height=Math.round(fx.H*fx.dpr);fx.x.setTransform(fx.dpr,0,0,fx.dpr,0,0)}
+function fxInit(){if(fx.c)return;var c=document.createElement('canvas');c.id='hfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);fx.c=c;fx.x=c.getContext('2d');fxSize();addEventListener('resize',fxSize)}
+function fxSpawn(kind,c){var W=fx.W,H=fx.H;if(kind==='fire')kind='confetti';
+ if(kind==='snow')fx.p.push({t:'dot',x:fxRnd(0,W),y:-8,vx:0,vy:fxRnd(.6,1.7),r:fxRnd(1.5,4),a:fxRnd(.55,.95),ph:fxRnd(0,6.28),sw:fxRnd(.3,.9),col:fxPick(c)});
+ else if(kind==='confetti')fx.p.push({t:'rect',x:fxRnd(0,W),y:-10,vx:fxRnd(-.8,.8),vy:fxRnd(1.4,3),w:fxRnd(6,11),h:fxRnd(3,6),rot:fxRnd(0,6.28),vr:fxRnd(-.15,.15),a:1,col:fxPick(c),ph:fxRnd(0,6.28)});
+ else if(kind==='leaves')fx.p.push({t:'txt',ch:'\uD83C\uDF43',x:fxRnd(0,W),y:-20,vx:0,vy:fxRnd(.8,1.8),s:fxRnd(14,24),rot:fxRnd(0,6.28),vr:fxRnd(-.05,.05),a:1,ph:fxRnd(0,6.28),sw:fxRnd(.5,1.2)});
+ else if(kind==='sparks')fx.p.push({t:'glow',x:fxRnd(0,W),y:H+10,vx:fxRnd(-.3,.3),vy:-fxRnd(.8,2.4),r:fxRnd(1.2,3.2),a:1,da:fxRnd(.004,.009),col:fxPick(c),ph:fxRnd(0,6.28),sw:.2});
+ else if(kind==='stars')fx.p.push({t:'star',x:fxRnd(0,W),y:fxRnd(0,H*.85),vx:0,vy:fxRnd(.05,.2),r:fxRnd(3,8),a:0,life:fxRnd(180,420),age:0,col:fxPick(c)})}
+function fxBurst(x,y,n,kind){var c=fx.cols;for(var i=0;i<n;i++){var a=fxRnd(0,6.283),s=fxRnd(1,kind==='fire'?5.5:7);
+ if(kind==='fire')fx.p.push({t:'glow',x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.045,fr:.985,r:fxRnd(1.4,2.6),a:1,da:fxRnd(.01,.02),col:fxPick(c)});
+ else if(kind==='powder')fx.p.push({t:'puff',x:x,y:y,vx:Math.cos(a)*s*.35,vy:Math.sin(a)*s*.35,fr:.97,r:fxRnd(6,14),gr:.35,a:.7,da:.012,col:fxPick(c)});
+ else fx.p.push({t:'rect',x:x,y:y,vx:Math.cos(a)*s,vy:Math.abs(Math.sin(a))*s+1,g:.12,fr:.985,w:fxRnd(6,11),h:fxRnd(3,6),rot:fxRnd(0,6.28),vr:fxRnd(-.2,.2),a:1,da:.006,col:fxPick(c),ph:fxRnd(0,6.28)})}}
+function fxStep(ts){fx.raf=0;if(document.hidden){fx.last=0;return}
+ var dt=fx.last?Math.min(ts-fx.last,50):16.7;fx.last=ts;var k=dt/16.7,x=fx.x,W=fx.W,H=fx.H,live=ts<fx.end,i,q;
+ x.clearRect(0,0,W,H);
+ if(live&&fx.kind){fx.acc+=k*(FXR[fx.kind]||0)*(W<700?.6:1);while(fx.acc>=1){fx.acc--;fxSpawn(fx.kind,fx.cols)}
+  if(fx.kind==='fire'&&ts>fx.nb){fxBurst(fxRnd(W*.15,W*.85),fxRnd(H*.12,H*.5),46,'fire');fx.nb=ts+fxRnd(450,950)}
+  if(fx.kind==='powder'&&ts>fx.nb){fxBurst(fxRnd(W*.1,W*.9),fxRnd(H*.15,H*.7),16,'powder');fx.nb=ts+fxRnd(350,700)}}
+ for(i=fx.p.length-1;i>=0;i--){q=fx.p[i];
+  q.ph=(q.ph||0)+.03*k;if(q.fr){var f=Math.pow(q.fr,k);q.vx*=f;q.vy*=f}if(q.g)q.vy+=q.g*k;
+  q.x+=(q.vx+(q.sw?Math.sin(q.ph)*q.sw:0))*k;q.y+=q.vy*k;
+  if(q.rot!==undefined)q.rot+=(q.vr||0)*k;if(q.da)q.a-=q.da*k;if(q.gr)q.r+=q.gr*k;
+  if(q.life){q.age+=k;q.a=q.age>=q.life?0:Math.sin(Math.PI*q.age/q.life)}
+  if(q.a<=0||q.y>H+30||q.y<-60||q.x<-40||q.x>W+40){fx.p.splice(i,1);continue}
+  x.globalAlpha=Math.min(1,q.a);
+  if(q.t==='dot'||q.t==='puff'){x.fillStyle=q.col;x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.fill()}
+  else if(q.t==='rect'){x.save();x.translate(q.x,q.y);x.rotate(q.rot);x.scale(1,Math.cos(q.ph*3));x.fillStyle=q.col;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore()}
+  else if(q.t==='txt'){x.save();x.translate(q.x,q.y);x.rotate(q.rot);x.font=q.s+'px serif';x.fillText(q.ch,0,0);x.restore()}
+  else if(q.t==='glow'){x.globalCompositeOperation='lighter';x.fillStyle=q.col;x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.fill();x.globalCompositeOperation='source-over'}
+  else if(q.t==='star'){var r=q.r;x.save();x.translate(q.x,q.y);x.fillStyle=q.col;x.beginPath();x.moveTo(0,-r);x.quadraticCurveTo(0,0,r,0);x.quadraticCurveTo(0,0,0,r);x.quadraticCurveTo(0,0,-r,0);x.quadraticCurveTo(0,0,0,-r);x.fill();x.restore()}}
+ x.globalAlpha=1;
+ if(fx.p.length||live)fx.raf=requestAnimationFrame(fxStep);else{x.clearRect(0,0,W,H);fx.last=0}}
+function fxKick(){if(!fx.raf){fx.last=0;fx.raf=requestAnimationFrame(fxStep)}}
+function fxStart(kind,ms){if(RM.matches)return;fxInit();fx.kind=kind;fx.end=performance.now()+(ms||20000);fx.nb=0;fxKick()}
+function fxStop(){fx.end=0;fx.p.length=0;if(fx.x)fx.x.clearRect(0,0,fx.W,fx.H);if(fx.raf){cancelAnimationFrame(fx.raf);fx.raf=0}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&fx.c&&(fx.p.length||performance.now()<fx.end))fxKick()});
+function fxPop(){if(RM.matches||!HA)return;fxInit();var r=$('hi').getBoundingClientRect();fxBurst(r.left+r.width/2,r.top+r.height/2,70,'confetti');fxKick()}
+function fxLabel(){var sw=typeof lang!=='undefined'&&lang==='sw',on=!fx.off,b=$('hfxt');b.textContent=(sw?'Athari: ':'Effects: ')+(on?(sw?'zimewashwa':'on'):(sw?'zimezimwa':'off'));b.setAttribute('aria-pressed',on)}
+function holCount(h,sw){var T={christmas:['Christmas Day','Krismasi',12,25],newyear:['New Year\u2019s Day','Mwaka Mpya',1,1]}[h.id];if(!T||h.obs)return'';var y=h.c.y;if(h.id==='newyear'&&h.c.m===12)y++;var n=dn(y,T[2],T[3])-holT;if(n<1||n>10)return'';return sw?(n===1?' Kesho ni '+T[1]+'.':' Zimebaki siku '+n+' hadi '+T[1]+'.'):' '+T[0]+(n===1?' is tomorrow.':' is in '+n+' days.')}
+function holFlash(h,d,sw){var bt=$('hfxt'),e=$('hdeco');$('hsh').textContent=sw?'Shiriki salamu':'Share greeting';
+ fx.cols=FXC[d.p]||['#ffffff','#ffd24d','#00accc'];if(fx.id!==h.id){fx.id=h.id;fx.ran=false;fxStop()}
+ if(QUIET[h.id]){e.hidden=true;e.innerHTML='';e.dataset.k='';bt.hidden=true;return}
+ var dk=d.p==='flag'?'bunting':(h.id==='christmas'||h.id==='boxing'||h.id==='newyear')?'lights':'emo';
+ if(e.dataset.k!==h.id){e.dataset.k=h.id;e.className='hdeco '+dk;var s='';if(dk==='emo')for(var i=0;i<60;i++)s+='<b style="--i:'+i+'">'+d.ic+'</b>';e.innerHTML=s}
+ e.hidden=false;bt.hidden=RM.matches;fxLabel();
+ if(!RM.matches&&!fx.off&&!fx.ran){fx.ran=true;var key=h.id+'@'+holT,seen=false;try{seen=!holForce&&localStorage.getItem('bf-fxd')===key}catch(x){}
+  if(!seen){try{localStorage.setItem('bf-fxd',key)}catch(x){}fxStart(FXK[h.id]||'confetti')}}}
+function holFlashOff(){fxStop();var e=$('hdeco');e.hidden=true;e.innerHTML='';e.dataset.k=''}
+$('hi').onclick=fxPop;
+$('hfxt').onclick=function(){fx.off=!fx.off;try{localStorage.setItem('bf-fx',fx.off?'off':'on')}catch(x){}if(fx.off)fxStop();else if(HA)fxStart(FXK[HA.id]||'confetti');fxLabel()};
+$('hsh').onclick=function(){if(!HA)return;var d=HD[HA.id],sw=typeof lang!=='undefined'&&lang==='sw',t=(sw?d.sw:d.en)+' \u2014 Brainford',u=location.href.split('#')[0];
+ if(navigator.share){navigator.share({title:'Brainford',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')}};
+
 var m0=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m0)holForce=m0[1];
 holApply();
 /* language: English / Kiswahili */
