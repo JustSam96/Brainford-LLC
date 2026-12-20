@@ -341,9 +341,6 @@ body.noscroll{overflow:hidden}
 @keyframes hshine{from{background-position:150% 0}to{background-position:-100% 0}}
 .hol .hi{background:none;border:0;padding:0;color:inherit;cursor:pointer;font-size:26px;line-height:1;display:inline-block;animation:hbob 2.2s ease-in-out infinite}
 @keyframes hbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
-.hbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
-.hbt{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:4px 13px;font:500 13px var(--bf);cursor:pointer}
-.hbt:hover{background:rgba(255,255,255,.32)}
 .hstripe{background-size:600px 100%;animation:hrun 8s linear infinite}
 @keyframes hrun{to{background-position:600px 0}}
 #hfx{position:fixed;inset:0;width:100%;height:100%;z-index:43;pointer-events:none}
@@ -377,7 +374,7 @@ body.noscroll{overflow:hidden}
 <a class="skip" href="#main">Skip to content</a>
 <div class="hstripe" id="hstripe" hidden></div>
 <div class="hdeco" id="hdeco" hidden aria-hidden="true"></div>
-<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><button class="hi" id="hi" type="button" aria-label="Celebrate with confetti"></button><p id="hm"></p><span class="hbs"><button class="hbt" id="hsh" type="button">Share greeting</button></span><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
+<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><button class="hi" id="hi" type="button" aria-label="Celebrate with confetti"></button><p id="hm"></p><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
 
 <header class="hdr" id="top">
  <div class="hbox">
@@ -953,7 +950,7 @@ function fxStop(){fx.end=0;fx.p.length=0;if(fx.x)fx.x.clearRect(0,0,fx.W,fx.H);i
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&fx.c&&(fx.p.length||performance.now()<fx.end))fxKick()});
 function fxPop(){if(RM.matches||!HA)return;fxInit();var r=$('hi').getBoundingClientRect();fxBurst(r.left+r.width/2,r.top+r.height/2,70,'confetti');fxKick()}
 function holCount(h,sw){var T={christmas:['Christmas Day','Krismasi',12,25],newyear:['New Year\u2019s Day','Mwaka Mpya',1,1]}[h.id];if(!T||h.obs)return'';var y=h.c.y;if(h.id==='newyear'&&h.c.m===12)y++;var n=dn(y,T[2],T[3])-holT;if(n<1||n>10)return'';return sw?(n===1?' Kesho ni '+T[1]+'.':' Zimebaki siku '+n+' hadi '+T[1]+'.'):' '+T[0]+(n===1?' is tomorrow.':' is in '+n+' days.')}
-function holFlash(h,d,sw){var e=$('hdeco');$('hsh').textContent=sw?'Shiriki salamu':'Share greeting';
+function holFlash(h,d,sw){var e=$('hdeco');
  fx.cols=FXC[d.p]||['#ffffff','#ffd24d','#00accc'];if(fx.id!==h.id){fx.id=h.id;fx.ran=false;fxStop()}
  if(QUIET[h.id]){e.hidden=true;e.innerHTML='';e.dataset.k='';return}
  var dk=d.p==='flag'?'bunting':(h.id==='christmas'||h.id==='boxing'||h.id==='newyear')?'lights':'emo';
@@ -964,8 +961,6 @@ function holFlashOff(){fxStop();var e=$('hdeco');e.hidden=true;e.innerHTML='';e.
 var holClosed=false;
 addEventListener('pageshow',function(e){if(e.persisted&&HA){holClosed=false;fx.ran=false;holApply()}});
 $('hi').onclick=fxPop;
-$('hsh').onclick=function(){if(!HA)return;var d=HD[HA.id],sw=typeof lang!=='undefined'&&lang==='sw',t=(sw?d.sw:d.en)+' \u2014 Brainford',u=location.href.split('#')[0];
- if(navigator.share){navigator.share({title:'Brainford',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')}};
 
 var m0=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m0)holForce=m0[1];
 holApply();
