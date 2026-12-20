@@ -335,12 +335,16 @@ body.noscroll{overflow:hidden}
 .asf button{border:0;background:var(--grad);color:#fff;border-radius:8px;padding:0 16px;font:600 15px var(--hf);cursor:pointer}
 .asn{font-size:11.5px;padding:0 12px 8px;color:var(--text);line-height:1.4}
 @media(max-width:900px){.asp{left:8px;right:8px;width:auto;height:min(72vh,calc(100% - 110px - var(--bar)))}}
+.cbn{bottom:calc(76px + var(--bar) + env(safe-area-inset-bottom,0px))}
 /* holiday flash */
 .hol{flex-wrap:wrap}
 .hol::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%) 0 0/250% 100%;animation:hshine 4.5s linear infinite;pointer-events:none}
 @keyframes hshine{from{background-position:150% 0}to{background-position:-100% 0}}
 .hol .hi{background:none;border:0;padding:0;color:inherit;cursor:pointer;font-size:26px;line-height:1;display:inline-block;animation:hbob 2.2s ease-in-out infinite}
 @keyframes hbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+.hbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.hbt{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:4px 13px;font:500 13px var(--bf);cursor:pointer}
+.hbt:hover{background:rgba(255,255,255,.32)}
 .hstripe{background-size:600px 100%;animation:hrun 8s linear infinite}
 @keyframes hrun{to{background-position:600px 0}}
 #hfx{position:fixed;inset:0;width:100%;height:100%;z-index:43;pointer-events:none}
@@ -367,14 +371,27 @@ body.noscroll{overflow:hidden}
 @keyframes hglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--had) 60%,transparent)}50%{box-shadow:0 0 22px 6px color-mix(in srgb,var(--had) 55%,transparent)}}
 [data-hol] .hero .btn{animation:hglow 2.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hol::after,.hol .hi,.hstripe,.hdeco,.hdeco *,.hdeco::before,.hdeco::after,[data-hol] .hero .btn{animation:none!important}}
-
+/* floating buttons: one column on the right, assistant at the bottom */
+.asb{left:auto;right:16px}
+.tgl{bottom:calc(80px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.wab{bottom:calc(140px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.totop{bottom:calc(200px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.cpop{bottom:calc(200px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.asp{left:auto;right:16px}
+@media(max-width:900px){
+.asb{right:12px;bottom:calc(12px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.tgl{bottom:calc(68px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.wab{bottom:calc(120px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.totop{bottom:calc(172px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.cpop{right:12px;bottom:calc(172px + var(--bar) + env(safe-area-inset-bottom,0px))}
+.asp{left:8px;right:8px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="hstripe" id="hstripe" hidden></div>
 <div class="hdeco" id="hdeco" hidden aria-hidden="true"></div>
-<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><button class="hi" id="hi" type="button" aria-label="Celebrate with confetti"></button><p id="hm"></p><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
+<div class="hol" id="hol" hidden role="region" aria-label="Holiday greeting"><button class="hi" id="hi" type="button" aria-label="Celebrate with confetti"></button><p id="hm"></p><span class="hbs"><button class="hbt" id="hfxt" type="button" aria-pressed="true">Effects: on</button><button class="hbt" id="hsh" type="button">Share greeting</button></span><button class="hx" id="hx" type="button" aria-label="Dismiss greeting">&times;</button></div>
 
 <header class="hdr" id="top">
  <div class="hbox">
@@ -897,11 +914,12 @@ if(!h){root.removeAttribute('data-hol');['--hg','--ha','--had','--hs','--hb'].fo
 var d=HD[h.id],p=HP[d.p],sw=typeof lang!=='undefined'&&lang==='sw';
 root.setAttribute('data-hol',h.id);root.style.setProperty('--hg','linear-gradient(90deg,'+p.g[0]+','+p.g[1]+')');root.style.setProperty('--ha',p.a);root.style.setProperty('--had',p.ad);root.style.setProperty('--hs','linear-gradient(90deg,'+p.s+')');
 $('hstripe').hidden=false;
-var pub=d.pub&&(h.id!=='newyear'||h.c.md===101)&&(h.id!=='christmas'||h.c.md===1225),dis=holClosed;
+var pub=d.pub&&(h.id!=='newyear'||h.c.md===101)&&(h.id!=='christmas'||h.c.md===1225),dis=false;
+try{dis=!holForce&&localStorage.getItem('bf-hd')===h.id+'@'+holT}catch(x){}
 $('hi').textContent=d.ic;$('hm').textContent=(sw?d.sw:d.en)+(pub&&HOL_NOTE&&!sw?' '+HOL_NOTE:'')+holCount(h,sw);
 b.hidden=dis;holSize();requestAnimationFrame(holSize);if(dis)holFlashOff();else holFlash(h,d,sw)}
 function holApply(){HA=holPick();holRender()}
-$('hx').onclick=function(){holClosed=true;$('hol').hidden=true;holSize();holFlashOff()};
+$('hx').onclick=function(){$('hol').hidden=true;holSize();holFlashOff();try{if(!holForce&&HA)localStorage.setItem('bf-hd',HA.id+'@'+holT)}catch(x){}};
 function holHash(){var m=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m){holForce=m[1];holApply()}else if(holForce){holForce=null;holApply()}}
 addEventListener('hashchange',holHash);addEventListener('resize',holSize);addEventListener('load',holSize);
 /* ===== holiday flash: garland, particles, countdown, share ===== */
@@ -910,6 +928,7 @@ var FXK={christmas:'snow',boxing:'snow',newyear:'fire',eid:'stars',adha:'stars',
 var FXR={snow:.22,confetti:.6,leaves:.1,sparks:.4,stars:.2,fire:.25,powder:0};
 var FXC={flag:['#111111','#e0212d','#0a9a3c','#ffffff'],xmas:['#ffffff','#ff4d5a','#3ddc84','#ffd24d'],gold:['#ffd24d','#ffffff','#ff8a3d','#4dd2ff','#ff6b9a'],red:['#ff5a4d','#ffd24d','#ffffff'],green:['#6fe0a0','#2fbf6b','#c8f7d6'],purple:['#c9aaf7','#ffd1f0','#fff3a8','#a8ffd9'],dark:['#c4acf0','#ffffff'],eid:['#f2c14e','#ffffff','#58d9ad'],diwali:['#ffb259','#ffd27a','#ff7a1a','#fff3c4'],holi:['#e91e8c','#ffb300','#00bcd4','#7e57c2','#8bc34a','#ff5252'],blue:['#8ab8ff','#ffffff','#4d8cff'],saffron:['#ffb259','#8ab8ff','#ffffff'],orth:['#f2c14e','#f2a07b','#ffffff']};
 var fx={c:null,x:null,p:[],raf:0,end:0,kind:'',cols:FXC.xmas,acc:0,last:0,nb:0,W:0,H:0,dpr:1,id:'',ran:false,off:false};
+try{fx.off=localStorage.getItem('bf-fx')==='off'}catch(e){}
 function fxRnd(a,b){return a+Math.random()*(b-a)}
 function fxPick(a){return a[Math.floor(Math.random()*a.length)]}
 function fxSize(){if(!fx.c)return;fx.dpr=Math.min(devicePixelRatio||1,2);fx.W=innerWidth;fx.H=innerHeight;fx.c.width=Math.round(fx.W*fx.dpr);fx.c.height=Math.round(fx.H*fx.dpr);fx.x.setTransform(fx.dpr,0,0,fx.dpr,0,0)}
@@ -949,19 +968,21 @@ function fxStart(kind,ms){if(RM.matches)return;fxInit();fx.kind=kind;fx.end=perf
 function fxStop(){fx.end=0;fx.p.length=0;if(fx.x)fx.x.clearRect(0,0,fx.W,fx.H);if(fx.raf){cancelAnimationFrame(fx.raf);fx.raf=0}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&fx.c&&(fx.p.length||performance.now()<fx.end))fxKick()});
 function fxPop(){if(RM.matches||!HA)return;fxInit();var r=$('hi').getBoundingClientRect();fxBurst(r.left+r.width/2,r.top+r.height/2,70,'confetti');fxKick()}
+function fxLabel(){var sw=typeof lang!=='undefined'&&lang==='sw',on=!fx.off,b=$('hfxt');b.textContent=(sw?'Athari: ':'Effects: ')+(on?(sw?'zimewashwa':'on'):(sw?'zimezimwa':'off'));b.setAttribute('aria-pressed',on)}
 function holCount(h,sw){var T={christmas:['Christmas Day','Krismasi',12,25],newyear:['New Year\u2019s Day','Mwaka Mpya',1,1]}[h.id];if(!T||h.obs)return'';var y=h.c.y;if(h.id==='newyear'&&h.c.m===12)y++;var n=dn(y,T[2],T[3])-holT;if(n<1||n>10)return'';return sw?(n===1?' Kesho ni '+T[1]+'.':' Zimebaki siku '+n+' hadi '+T[1]+'.'):' '+T[0]+(n===1?' is tomorrow.':' is in '+n+' days.')}
-function holFlash(h,d,sw){var e=$('hdeco');
+function holFlash(h,d,sw){var bt=$('hfxt'),e=$('hdeco');$('hsh').textContent=sw?'Shiriki salamu':'Share greeting';
  fx.cols=FXC[d.p]||['#ffffff','#ffd24d','#00accc'];if(fx.id!==h.id){fx.id=h.id;fx.ran=false;fxStop()}
- if(QUIET[h.id]){e.hidden=true;e.innerHTML='';e.dataset.k='';return}
+ if(QUIET[h.id]){e.hidden=true;e.innerHTML='';e.dataset.k='';bt.hidden=true;return}
  var dk=d.p==='flag'?'bunting':(h.id==='christmas'||h.id==='boxing'||h.id==='newyear')?'lights':'emo';
  if(e.dataset.k!==h.id){e.dataset.k=h.id;e.className='hdeco '+dk;var s='';if(dk==='emo')for(var i=0;i<60;i++)s+='<b style="--i:'+i+'">'+d.ic+'</b>';e.innerHTML=s}
- e.hidden=false;
- if(!RM.matches&&!fx.ran){fx.ran=true;fxStart(FXK[h.id]||'confetti')}}
+ e.hidden=false;bt.hidden=RM.matches;fxLabel();
+ if(!RM.matches&&!fx.off&&!fx.ran){fx.ran=true;var key=h.id+'@'+holT,seen=false;try{seen=!holForce&&localStorage.getItem('bf-fxd')===key}catch(x){}
+  if(!seen){try{localStorage.setItem('bf-fxd',key)}catch(x){}fxStart(FXK[h.id]||'confetti')}}}
 function holFlashOff(){fxStop();var e=$('hdeco');e.hidden=true;e.innerHTML='';e.dataset.k=''}
-var holClosed=false;
-addEventListener('pageshow',function(e){if(e.persisted&&HA){holClosed=false;fx.ran=false;holApply()}});
 $('hi').onclick=fxPop;
-
+$('hfxt').onclick=function(){fx.off=!fx.off;try{localStorage.setItem('bf-fx',fx.off?'off':'on')}catch(x){}if(fx.off)fxStop();else if(HA)fxStart(FXK[HA.id]||'confetti');fxLabel()};
+$('hsh').onclick=function(){if(!HA)return;var d=HD[HA.id],sw=typeof lang!=='undefined'&&lang==='sw',t=(sw?d.sw:d.en)+' \u2014 Brainford',u=location.href.split('#')[0];
+ if(navigator.share){navigator.share({title:'Brainford',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank','noopener')}};
 var m0=/^#holiday-([a-z0-9-]+)$/.exec(location.hash);if(m0)holForce=m0[1];
 holApply();
 /* language: English / Kiswahili */
