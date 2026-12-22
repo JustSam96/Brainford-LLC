@@ -155,11 +155,11 @@ details p{padding:20px 26px 6px}
 /* team */
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center;gap:26px}
 .tm .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.tm{position:relative;text-align:center}.tm .ph{aspect-ratio:1/1.08;border-radius:6px 6px 0 0}.tm .ph svg{width:34%}
+.tm{position:relative;text-align:center;display:flex;flex-direction:column;height:100%}.tm .ph{aspect-ratio:1/1.08;border-radius:6px 6px 0 0}.tm .ph svg{width:34%}
 .tm .so{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateX(10px);transition:.25s}
 .tm:hover .so,.tm:focus-within .so{opacity:1;transform:none}
 .so a{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font:600 13px var(--hf)}.so a:hover{background:var(--teal);color:#fff}
-.tm .in{background:var(--card);padding:18px;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:0 0 6px 6px}
+.tm .in{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:124px;background:var(--card);padding:22px 18px 18px;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:0 0 6px 6px}
 .tm h4{margin:0;font-size:22px}.tm p{margin:0;font-size:15px;color:var(--teal)}
 /* testimonials */
 .tst{background:var(--gray)}
