@@ -42,7 +42,7 @@ var RATE=4000,WA='254741014577',WA2='254791377409',MAIL='info@brainford.co.ke',B
    Formspree: FORM_ENDPOINT='https://formspree.io/f/xxxxxxxx'
    Web3Forms: FORM_ENDPOINT='https://api.web3forms.com/submit' and FORM_KEY='your-access-key'
    Calendly or similar: put the booking link in BOOK above to show a "Book a call" button. */
-var FORM_ENDPOINT='https://api.web3forms.com/submit',FORM_KEY='a27298d5-ae7f-4d6b-a844-6f88c79bf157';
+var FORM_ENDPOINT='https://api.web3forms.com/submit',FORM_KEY='d9fb31a5-5439-4c56-9ade-34cb92625953';
 function sendForm(d){if(!FORM_ENDPOINT)return Promise.resolve('off');if(FORM_KEY){d.access_key=FORM_KEY;d.from_name='Brainford website';if(d._subject)d.subject=d._subject}return fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return r.ok&&j.success!==false&&!j.error?'sent':'fail'},function(){return r.ok?'sent':'fail'})}).catch(function(){return 'fail'})}
 function sendLead(L,el,saved){if(!FORM_ENDPOINT)return;el.textContent='Sending your request to our team...';sendForm({name:L.name,email:L.email,phone:L.phone,company:L.company,package:L.pkg,result:L.ctx,best_call_time:L.time,message:L.msg,score:L.score,source:'website form',_subject:'Brainford enquiry: '+L.pkg}).then(function(s){el.textContent=s==='sent'?'Your request has been sent to our team. We reply within one working day. You can also reach us on WhatsApp or email using the buttons below.':'We could not send your request automatically'+(saved?' (it is saved on this device)':'')+'. Please use the email or WhatsApp buttons below so it reaches our team.'})}
 function f0(n){return isFinite(n)?Math.round(n).toLocaleString('en-US'):'-'}
